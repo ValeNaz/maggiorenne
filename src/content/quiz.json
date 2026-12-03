@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "q-cie-cosa-serve",
+      "text": "Devi richiedere la carta d'identità elettronica in Comune. Quale di queste cose NON ti serve?",
+      "options": [
+        "Una fototessera recente, in formato passaporto",
+        "Una marca da bollo da 16 €",
+        "La tessera sanitaria o il codice fiscale",
+        "Il vecchio documento d'identità, anche se scaduto"
+      ],
+      "correct": 1,
+      "cardId": "cie-costo"
+    },
+    {
+      "id": "q-spid",
+      "text": "Quale di queste frasi sullo SPID è corretta?",
+      "options": [
+        "Lo rilasciano gestori di identità accreditati, e serve un documento d'identità valido",
+        "Lo rilascia l'Anagrafe del Comune, insieme alla carta d'identità",
+        "Si può attivare anche con una carta d'identità scaduta, basta la foto",
+        "È gratuito presso tutti i gestori, sempre e per sempre"
+      ],
+      "correct": 0,
+      "cardId": "spid"
+    },
+    {
+      "id": "q-domicilio-sanitario",
+      "text": "Vivi in un'altra città per lavoro, ma la residenza è rimasta a casa dei tuoi. Come puoi avere un medico di base dove vivi?",
+      "options": [
+        "Non puoi: il medico si sceglie solo nel Comune di residenza",
+        "Usi la guardia medica al posto del medico di base",
+        "Chiedi all'ASL dove vivi l'iscrizione temporanea per motivi di lavoro",
+        "Lo scegli all'Anagrafe del Comune in cui vivi"
+      ],
+      "correct": 2,
+      "cardId": "medico-domicilio"
+    },
+    {
+      "id": "q-guardia-medica",
+      "text": "Sabato sera hai 38 di febbre e mal di gola, ma respiri bene e non hai sintomi gravi. Cosa fai?",
+      "options": [
+        "Vado al pronto soccorso: lì visitano in ordine di arrivo",
+        "Contatto la guardia medica, al 116117 dove è attivo",
+        "Chiamo il 112: è il numero per qualunque problema di salute",
+        "Aspetto lunedì senza chiedere niente a nessuno"
+      ],
+      "correct": 1,
+      "cardId": "guardia-medica"
+    },
+    {
+      "id": "q-ral",
+      "text": "Un'offerta di lavoro dice: \"RAL 22.400 € su 14 mensilità\". Cosa significa?",
+      "options": [
+        "Ogni mese ricevi 1.600 € netti sul conto",
+        "Sono 22.400 € netti all'anno, tasse già pagate",
+        "Sono i contributi che l'azienda versa ogni anno per te",
+        "Circa 1.600 € lordi a mensilità: il netto sul conto sarà più basso"
+      ],
+      "correct": 3,
+      "cardId": "ral-mensilita"
+    },
+    {
+      "id": "q-periodo-prova",
+      "text": "Durante il periodo di prova di un nuovo lavoro...",
+      "options": [
+        "...solo l'azienda può interrompere il rapporto",
+        "...nessuno può recedere fino alla fine della prova",
+        "...sia tu sia l'azienda potete interrompere il rapporto senza preavviso",
+        "...può durare quanto vuole l'azienda, anche più di un anno"
+      ],
+      "correct": 2,
+      "cardId": "periodo-prova"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "identita-digitale",
+  "title": "Chi sei, online?",
+  "area": "Identità digitale",
+  "summary": "La tua carta d'identità di carta è scaduta. Fatti la carta d'identità elettronica (CIE) in Comune, attiva lo SPID ed entra nell'app IO.",
+  "requires": [],
+  "steps": [
+    {
+      "id": "fototessera",
+      "title": "Procurati una fototessera regolamentare",
+      "hint": "C'è una cabina in Tabaccheria (6 €). Viso scoperto, sguardo dritto, espressione neutra: niente boccacce."
+    },
+    {
+      "id": "richiedi-cie",
+      "title": "Richiedi la CIE all'Anagrafe",
+      "hint": "Prima prenota dall'usciere del Comune. Il giorno dell'appuntamento porta foto, vecchia carta, tessera sanitaria e circa 22 €. L'Anagrafe chiude alle 13."
+    },
+    {
+      "id": "ritira-cie",
+      "title": "Ricevi la CIE",
+      "hint": "Arriva per raccomandata, da consegnare a te di persona. Vai a dormire: il postino passa nei giorni successivi."
+    },
+    {
+      "id": "attiva-spid",
+      "title": "Attiva lo SPID",
+      "hint": "Apri l'app SPID sul telefono. Serve un documento valido: con la CIE il riconoscimento è rapido."
+    },
+    {
+      "id": "accedi-io",
+      "title": "Entra nell'app IO",
+      "hint": "Apri l'app IO ed entra con SPID o con la CIE."
+    }
+  ],
+  "onStart": [],
+  "onComplete": [{ "type": "startMission", "id": "sanita" }]
+}

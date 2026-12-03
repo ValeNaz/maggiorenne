@@ -1,0 +1,170 @@
+{
+  "id": "asl-sportello",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Marisa (ASL)",
+      "text": "Scelta e revoca, buongiorno. Medico di base, esenzioni, tessera sanitaria. Ha preso il numero?",
+      "choices": [
+        {
+          "text": "Vorrei scegliere il medico di base",
+          "showIf": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "scegli-medico" }
+          ],
+          "next": "medico-check"
+        },
+        {
+          "text": "Vorrei cambiare medico di base",
+          "showIf": [{ "type": "missionStatus", "id": "identita-digitale", "status": "active" }],
+          "next": "medico-presto"
+        },
+        {
+          "text": "Vorrei attivare lo SPID",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "attiva-spid" }
+          ],
+          "next": "spid-qui"
+        },
+        {
+          "text": "Vorrei fare la carta d'identità",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "cie-qui"
+        },
+        {
+          "text": "Ho già il medico, passavo a salutare",
+          "showIf": [{ "type": "stepDone", "missionId": "sanita", "stepId": "scegli-medico" }],
+          "next": "saluti"
+        },
+        { "text": "Arrivederci", "next": null }
+      ]
+    },
+    "medico-presto": {
+      "speaker": "Marisa (ASL)",
+      "text": "Si può fare, ma mi serve un documento d'identità valido, e il suo è scaduto. Prima la CIE, in Comune.",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "cie" }], "next": "medico-presto-cie" }],
+      "next": null
+    },
+    "medico-presto-cie": {
+      "speaker": "Marisa (ASL)",
+      "text": "Documento a posto. Un consiglio: finisca di attivare SPID e app IO. Poi il medico lo sceglie qui o anche online, e il Fascicolo sanitario lo apre dal telefono.",
+      "next": null
+    },
+    "spid-qui": {
+      "speaker": "Marisa (ASL)",
+      "text": "Lo SPID? Qui no. Lo rilasciano i gestori di identità accreditati, quasi sempre online. Noi facciamo medico, esenzioni e tessera sanitaria. Mi spiace per la coda.",
+      "effects": [
+        { "type": "time", "minutes": 30 },
+        { "type": "patience", "amount": -10 },
+        {
+          "type": "recordError",
+          "id": "spid-all-asl",
+          "label": "SPID chiesto all'ASL",
+          "cardId": "spid"
+        }
+      ],
+      "next": null
+    },
+    "cie-qui": {
+      "speaker": "Marisa (ASL)",
+      "text": "La carta d'identità si fa in Comune, all'Anagrafe. Qui siamo all'ASL: per oggi le posso offrire solo la sedia in sala d'attesa.",
+      "effects": [
+        { "type": "time", "minutes": 30 },
+        { "type": "patience", "amount": -10 },
+        {
+          "type": "recordError",
+          "id": "cie-all-asl",
+          "label": "Carta d'identità chiesta all'ASL",
+          "cardId": "cie-richiesta"
+        }
+      ],
+      "next": null
+    },
+    "medico-check": {
+      "speaker": "Marisa (ASL)",
+      "text": "Mi servono un documento d'identità valido e la tessera sanitaria. Torni con tutti e due.",
+      "branches": [
+        {
+          "if": [
+            { "type": "hasDocument", "id": "cie" },
+            { "type": "hasDocument", "id": "tessera-sanitaria" }
+          ],
+          "next": "medico-coda"
+        }
+      ],
+      "next": null
+    },
+    "medico-coda": {
+      "speaker": "Marisa (ASL)",
+      "text": "Numero 63... è lei! Documento e tessera sanitaria, grazie. Vediamo un po'.",
+      "effects": [{ "type": "time", "minutes": 60 }, { "type": "patience", "amount": -10 }],
+      "next": "medico-residenza"
+    },
+    "medico-residenza": {
+      "speaker": "Marisa (ASL)",
+      "text": "Dal sistema risulta residente a Borgo Timbro. Quindi il medico lo sceglie tra quelli di questa ASL.",
+      "choices": [
+        { "text": "E se qui avessi solo il domicilio, per studio o lavoro?", "next": "domicilio" },
+        { "text": "Perfetto, vediamo i medici", "next": "medico-lista" }
+      ]
+    },
+    "domicilio": {
+      "speaker": "Marisa (ASL)",
+      "text": "Allora potrebbe chiedere l'iscrizione temporanea, per lavoro, studio o salute: da 3 mesi a un anno, rinnovabile. Prima però revoca il medico della residenza e porta qui il certificato di revoca.",
+      "effects": [{ "type": "unlockCard", "id": "medico-domicilio" }],
+      "next": "domicilio-2"
+    },
+    "domicilio-2": {
+      "speaker": "Marisa (ASL)",
+      "text": "Più il documento, la tessera sanitaria e la prova del motivo, tipo il contratto o l'iscrizione all'università. Ogni Regione ha le sue regole: chiedere sempre all'ASL. Ma il suo caso è più semplice.",
+      "next": "medico-lista"
+    },
+    "medico-lista": {
+      "speaker": "Marisa (ASL)",
+      "text": "Medici del suo ambito: il Dott. Rinaldi; la Dott.ssa Esposito, studio a due isolati da casa sua, di pomeriggio; il Dott. Ferri, dall'altra parte del paese, solo di mattina.",
+      "choices": [
+        { "text": "Il Dott. Rinaldi", "next": "rinaldi" },
+        {
+          "text": "La Dott.ssa Esposito",
+          "effects": [{ "type": "setFlag", "id": "medico-esposito" }],
+          "next": "medico-fatto"
+        },
+        {
+          "text": "Il Dott. Ferri",
+          "effects": [{ "type": "setFlag", "id": "medico-ferri" }],
+          "next": "medico-fatto"
+        },
+        { "text": "Ci penso e torno", "next": null }
+      ]
+    },
+    "rinaldi": {
+      "speaker": "Marisa (ASL)",
+      "text": "Il Dott. Rinaldi ha raggiunto il massimale: non può prendere altri pazienti. È bravissimo, lo sanno tutti. Appunto. Ne scelga un altro.",
+      "effects": [{ "type": "unlockCard", "id": "medico-scelta" }],
+      "next": "medico-lista"
+    },
+    "medico-fatto": {
+      "speaker": "Marisa (ASL)",
+      "text": "Fatto! Ecco il foglio con il nome del suo medico. Se un giorno non si trova bene, può revocare la scelta e cambiarlo.",
+      "effects": [
+        { "type": "time", "minutes": 15 },
+        { "type": "completeStep", "missionId": "sanita", "stepId": "scegli-medico" },
+        { "type": "unlockCard", "id": "medico-scelta" }
+      ],
+      "next": "medico-fatto-2"
+    },
+    "medico-fatto-2": {
+      "speaker": "Marisa (ASL)",
+      "text": "E ora che ha SPID e CIE, apra il Fascicolo Sanitario Elettronico: ci trova referti, ricette e vaccinazioni. Meno carta, più alberi.",
+      "next": null
+    },
+    "saluti": {
+      "speaker": "Marisa (ASL)",
+      "text": "Che gentile! Allora le regalo un consiglio: compiuti i 18 anni, i consensi del Fascicolo dati dai suoi genitori vanno confermati da lei. Ci dia un'occhiata.",
+      "effects": [{ "type": "unlockCard", "id": "fse" }],
+      "next": null
+    }
+  }
+}

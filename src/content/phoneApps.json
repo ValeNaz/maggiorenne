@@ -1,0 +1,31 @@
+[
+  { "id": "spid", "name": "SPID", "icon": "🔐", "dialogueId": "app-spid" },
+  { "id": "io", "name": "IO", "icon": "📬", "dialogueId": "app-io" },
+  {
+    "id": "trova-ufficio",
+    "name": "Trova Ufficio",
+    "icon": "🧭",
+    "dialogueId": "app-trova-ufficio"
+  },
+  {
+    "id": "fascicolo",
+    "name": "Fascicolo Sanitario",
+    "icon": "🩺",
+    "dialogueId": "app-fascicolo",
+    "showIf": [{ "type": "missionStatus", "id": "identita-digitale", "status": "completed" }]
+  },
+  {
+    "id": "banca",
+    "name": "Banca del Borgo",
+    "icon": "🏦",
+    "dialogueId": "app-banca",
+    "showIf": [{ "type": "hasDocument", "id": "spid" }]
+  },
+  {
+    "id": "portale",
+    "name": "Portale Brambilla",
+    "icon": "📄",
+    "dialogueId": "app-portale",
+    "showIf": [{ "type": "flag", "id": "contratto-firmato" }]
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "id": "caf-operatore",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Giada (CAF)",
+      "text": "CAF, buongiorno! Sono Giada. 730, ISEE, bonus, dichiarazioni: qui si fa un po' di tutto. Come ti posso aiutare?",
+      "choices": [
+        { "text": "Che cos'è l'ISEE?", "next": "isee-1" },
+        {
+          "text": "Mi aiuti a leggere il contratto di lavoro?",
+          "showIf": [{ "type": "missionStatus", "id": "lavoro", "status": "active" }],
+          "next": "contratto"
+        },
+        {
+          "text": "Devo fare lo SPID, si fa qui?",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "attiva-spid" }
+          ],
+          "next": "spid"
+        },
+        { "text": "Arrivederci", "next": null }
+      ]
+    },
+    "isee-1": {
+      "speaker": "Giada (CAF)",
+      "text": "ISEE vuol dire Indicatore della Situazione Economica Equivalente. È un numero che fotografa redditi e patrimonio del tuo nucleo familiare, tenendo conto di quante persone ci sono.",
+      "effects": [{ "type": "time", "minutes": 30 }],
+      "next": "isee-2"
+    },
+    "isee-2": {
+      "speaker": "Giada (CAF)",
+      "text": "Serve per borse di studio, tasse universitarie ridotte, bonus e agevolazioni. In genere, più è basso, più aiuti puoi chiedere.",
+      "next": "isee-3"
+    },
+    "isee-3": {
+      "speaker": "Giada (CAF)",
+      "text": "Per averlo si presenta la DSU, la Dichiarazione Sostitutiva Unica. La puoi fare qui al CAF, oppure da te online sul sito INPS, anche precompilata, con SPID o CIE.",
+      "next": "isee-4"
+    },
+    "isee-4": {
+      "speaker": "Giada (CAF)",
+      "text": "Cosa portare? Documenti e codici fiscali di tutto il nucleo, contratto d'affitto, targhe di auto e moto, redditi di due anni fa e, per ogni conto, saldo e giacenza media al 31 dicembre di due anni fa.",
+      "effects": [
+        { "type": "giveDocument", "id": "checklist-dsu" },
+        { "type": "unlockCard", "id": "isee-dsu" }
+      ],
+      "next": "isee-nucleo"
+    },
+    "isee-nucleo": {
+      "speaker": "Giada (CAF)",
+      "text": "Occhio al nucleo: se vivi fuori casa ma sei ancora a carico dei tuoi genitori, senza coniuge né figli, per l'ISEE resti nel loro nucleo. Ti ho scritto tutto su un promemoria.",
+      "next": "isee-quiz"
+    },
+    "isee-quiz": {
+      "speaker": "Giada (CAF)",
+      "text": "Prova lampo, così vedo se mi hai ascoltato: quale di questi NON serve per la DSU?",
+      "choices": [
+        { "text": "La giacenza media del conto corrente", "next": "isee-sbagliato" },
+        { "text": "Il diploma di maturità", "next": "isee-giusto" },
+        { "text": "Il codice fiscale dei familiari", "next": "isee-sbagliato" }
+      ]
+    },
+    "isee-sbagliato": {
+      "speaker": "Giada (CAF)",
+      "text": "No no, quello serve eccome! Dai un'occhiata al promemoria che ti ho dato e riprova.",
+      "next": "isee-quiz"
+    },
+    "isee-giusto": {
+      "speaker": "Giada (CAF)",
+      "text": "Esatto! Il diploma ti serve nella vita, non per l'ISEE. E ricorda: l'ISEE vale fino al 31 dicembre, poi si rifà.",
+      "effects": [{ "type": "completeStep", "missionId": "lavoro", "stepId": "isee" }],
+      "next": null
+    },
+    "contratto": {
+      "speaker": "Giada (CAF)",
+      "text": "Il CAF si occupa soprattutto di fisco. Per un controllo del contratto o della busta paga puoi chiedere a un sindacato o a un consulente del lavoro. Il mio consiglio gratis: leggi tutto prima di firmare.",
+      "effects": [{ "type": "unlockCard", "id": "contratto-trasparenza" }],
+      "next": null
+    },
+    "spid": {
+      "speaker": "Giada (CAF)",
+      "text": "Lo SPID si chiede a un gestore di identità accreditato, quasi sempre online. Con la CIE il riconoscimento è rapido. Poi torna, che con lo SPID la DSU la fai anche da casa!",
+      "next": null
+    }
+  }
+}

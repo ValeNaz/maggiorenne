@@ -1,0 +1,244 @@
+{
+  "id": "comune-anagrafe",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Anagrafe, buongiorno. Io sono Ornella, lui è Ermenegildo, il mio timbro. Cosa le serve?",
+      "choices": [
+        {
+          "text": "Vorrei la carta d'identità elettronica",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "cie-appuntamento"
+        },
+        {
+          "text": "La mia CIE è pronta?",
+          "showIf": [
+            { "type": "stepDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "cie-stato"
+        },
+        {
+          "text": "Vorrei scegliere il medico di base",
+          "showIf": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "scegli-medico" }
+          ],
+          "next": "medico-qui"
+        },
+        {
+          "text": "Si può attivare lo SPID qui?",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "attiva-spid" }
+          ],
+          "next": "spid-qui"
+        },
+        { "text": "Niente, ho sbagliato fila", "next": null }
+      ]
+    },
+    "cie-appuntamento": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Ha l'appuntamento? No? Qui la CIE si fa solo su prenotazione. Ha fatto la coda per niente, mi dispiace.",
+      "branches": [
+        { "if": [{ "type": "flag", "id": "cie-appuntamento-oggi" }], "next": "cie-turno" },
+        { "if": [{ "type": "flag", "id": "cie-prenotata" }], "next": "cie-non-oggi" }
+      ],
+      "effects": [
+        { "type": "time", "minutes": 45 },
+        { "type": "patience", "amount": -15 },
+        {
+          "type": "recordError",
+          "id": "cie-senza-appuntamento",
+          "label": "Allo sportello CIE senza appuntamento",
+          "cardId": "cie-richiesta"
+        }
+      ],
+      "next": "cie-appuntamento-2"
+    },
+    "cie-appuntamento-2": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Chieda all'usciere, all'ingresso: le trova un posto in agenda. Oppure prenoti online, sul portale Prenotazioni CIE.",
+      "next": null
+    },
+    "cie-non-oggi": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Lei è in agenda, sì, ma per il prossimo giorno utile. Oggi è tutto pieno. Torni dopo una bella dormita.",
+      "effects": [{ "type": "time", "minutes": 20 }, { "type": "patience", "amount": -5 }],
+      "next": null
+    },
+    "cie-turno": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Eccola, è il suo turno. Si accomodi. Vediamo cosa ha portato.",
+      "effects": [{ "type": "time", "minutes": 30 }],
+      "next": "cie-foto"
+    },
+    "cie-foto": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "La fototessera? Senza foto non posso procedere. E l'appuntamento, purtroppo, lo perde: la rimetto in agenda.",
+      "branches": [
+        { "if": [{ "type": "hasDocument", "id": "fototessera" }], "next": "cie-foto-ok" },
+        {
+          "if": [{ "type": "hasDocument", "id": "fototessera-non-conforme" }],
+          "next": "cie-foto-ko"
+        }
+      ],
+      "effects": [
+        { "type": "patience", "amount": -15 },
+        { "type": "setFlag", "id": "cie-appuntamento-oggi", "value": false },
+        {
+          "type": "recordError",
+          "id": "cie-senza-foto",
+          "label": "Senza fototessera allo sportello CIE",
+          "cardId": "cie-fototessera"
+        }
+      ],
+      "next": "cie-rimandato"
+    },
+    "cie-foto-ko": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Cappellino, occhiali da sole e linguaccia? Bellissima, ma non va: serve una foto recente, a fuoco, viso scoperto ed espressione neutra. L'appuntamento lo perde, mi dispiace.",
+      "effects": [
+        { "type": "patience", "amount": -15 },
+        { "type": "setFlag", "id": "cie-appuntamento-oggi", "value": false },
+        {
+          "type": "recordError",
+          "id": "foto-non-conforme",
+          "label": "Fototessera non regolamentare",
+          "cardId": "cie-fototessera"
+        }
+      ],
+      "next": "cie-rimandato"
+    },
+    "cie-rimandato": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "La rimetto in agenda per il prossimo giorno utile. Torni con tutto, e vedrà che Ermenegildo timbra felice.",
+      "next": null
+    },
+    "cie-foto-ok": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Foto perfetta: recente, dritta, seria. Ermenegildo approva.",
+      "next": "cie-documenti"
+    },
+    "cie-documenti": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "La vecchia carta d'identità me la lascia: la ritiro io. Tessera sanitaria per il codice fiscale: c'è. Impronte digitali: un dito, due dita... fatto.",
+      "next": "cie-pagamento-check"
+    },
+    "cie-pagamento-check": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Sono 22,21 €... e lei ne ha meno. Senza pagamento non posso inviare la richiesta. L'appuntamento salta: la rimetto in agenda.",
+      "branches": [
+        {
+          "if": [
+            { "type": "moneyAtLeast", "amount": 22.21 },
+            { "type": "hasDocument", "id": "marca-da-bollo" }
+          ],
+          "next": "cie-bollo"
+        },
+        { "if": [{ "type": "moneyAtLeast", "amount": 22.21 }], "next": "cie-pagamento" }
+      ],
+      "effects": [
+        { "type": "patience", "amount": -10 },
+        { "type": "setFlag", "id": "cie-appuntamento-oggi", "value": false },
+        {
+          "type": "recordError",
+          "id": "cie-soldi-insufficienti",
+          "label": "Soldi insufficienti per pagare la CIE",
+          "cardId": "cie-costo"
+        }
+      ],
+      "next": "cie-rimandato"
+    },
+    "cie-bollo": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "E questa marca da bollo da 16 €? Per la CIE non serve: si paga solo il corrispettivo, qui allo sportello. La tenga per un'altra pratica.",
+      "effects": [
+        {
+          "type": "recordError",
+          "id": "marca-da-bollo-inutile",
+          "label": "Marca da bollo comprata per la CIE (non serve)",
+          "cardId": "cie-costo"
+        }
+      ],
+      "next": "cie-pagamento"
+    },
+    "cie-pagamento": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Sono 22,21 €: corrispettivo dello Stato più diritti del Comune. Si paga qui, anche con carta.",
+      "choices": [
+        {
+          "text": "Pago",
+          "effects": [
+            { "type": "money", "amount": -22.21 },
+            { "type": "time", "minutes": 30 },
+            { "type": "unlockCard", "id": "cie-costo" }
+          ],
+          "next": "cie-donazione"
+        },
+        { "text": "Ci ripenso, torno un'altra volta", "next": null }
+      ]
+    },
+    "cie-donazione": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Una domanda importante, e non c'è risposta sbagliata: vuole dichiarare la sua volontà sulla donazione di organi e tessuti?",
+      "choices": [
+        { "text": "Sì, acconsento", "next": "cie-consegna" },
+        { "text": "No, non acconsento", "next": "cie-consegna" },
+        { "text": "Preferisco pensarci", "next": "cie-donazione-dopo" }
+      ]
+    },
+    "cie-donazione-dopo": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Va benissimo. È una scelta libera, e la può dichiarare anche più avanti.",
+      "next": "cie-consegna"
+    },
+    "cie-consegna": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Fatto. La CIE arriva per raccomandata entro 6 giorni lavorativi, consegnata a lei di persona. Ecco la ricevuta: c'è la prima metà di PIN e PUK, e intanto vale come documento.",
+      "effects": [
+        { "type": "giveDocument", "id": "ricevuta-cie" },
+        { "type": "removeDocument", "id": "carta-identita-scaduta" },
+        { "type": "completeStep", "missionId": "identita-digitale", "stepId": "richiedi-cie" },
+        { "type": "unlockCard", "id": "cie-richiesta" }
+      ],
+      "next": "cie-timbro"
+    },
+    "cie-timbro": {
+      "text": "TUNC! Ermenegildo timbra la tua pratica con l'entusiasmo di un batterista. È fatta.",
+      "next": null
+    },
+    "cie-stato": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "È in viaggio: il Poligrafico la stampa e la spedisce a casa sua. Non serve tornare qui, glielo prometto.",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "cie" }], "next": "cie-gia-tua" }],
+      "next": null
+    },
+    "cie-gia-tua": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Ma ce l'ha già in mano! Bella, eh? Vale dieci anni. Con il PIN e l'app CieID la usa anche per entrare nei servizi online.",
+      "next": null
+    },
+    "medico-qui": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Il medico di base? Non qui: questa è l'Anagrafe. Il medico si sceglie all'ASL, allo sportello Scelta e revoca, oppure online con lo SPID.",
+      "effects": [
+        { "type": "time", "minutes": 30 },
+        { "type": "patience", "amount": -10 },
+        {
+          "type": "recordError",
+          "id": "medico-al-comune",
+          "label": "Medico di base chiesto all'Anagrafe",
+          "cardId": "medico-scelta"
+        }
+      ],
+      "next": null
+    },
+    "spid-qui": {
+      "speaker": "Ornella (Anagrafe)",
+      "text": "Lo SPID non lo rilasciamo noi: lo rilasciano i gestori di identità accreditati, quasi sempre online. Però serve un documento valido. E la CIE, quella sì, la facciamo qui.",
+      "next": null
+    }
+  }
+}

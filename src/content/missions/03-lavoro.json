@@ -1,0 +1,49 @@
+{
+  "id": "lavoro",
+  "title": "Il primo contratto",
+  "area": "Lavoro",
+  "summary": "Logistica Brambilla S.r.l. ti offre un posto in magazzino. Apri un conto a tuo nome, porta i documenti all'HR, leggi il contratto prima di firmarlo e capisci la tua prima busta paga. Bonus: scopri cos'è l'ISEE.",
+  "requires": ["sanita"],
+  "steps": [
+    {
+      "id": "apri-conto",
+      "title": "Apri un conto intestato a te",
+      "hint": "Usa l'app Banca del Borgo: servono CIE, tessera sanitaria e SPID. L'IBAN deve essere tuo, non di qualcun altro."
+    },
+    {
+      "id": "consegna-documenti",
+      "title": "Porta i documenti all'HR",
+      "hint": "Logistica Brambilla, Risorse Umane (lun-ven 9-18): documento valido, codice fiscale e IBAN."
+    },
+    {
+      "id": "firma-contratto",
+      "title": "Leggi e firma il contratto",
+      "hint": "Prima di firmare fai domande: tipo di contratto, CCNL e livello, RAL e netto, periodo di prova, mensilità."
+    },
+    {
+      "id": "busta-paga",
+      "title": "Capisci la tua prima busta paga",
+      "hint": "Dopo la firma vai a dormire: a fine mese il cedolino arriva nell'app Portale Brambilla."
+    },
+    {
+      "id": "isee",
+      "title": "Bonus: scopri cos'è l'ISEE al CAF",
+      "hint": "Il CAF è aperto dal lunedì al venerdì, 9-13 e 14:30-18. Chiedi dell'ISEE."
+    }
+  ],
+  "deadline": {
+    "days": 5,
+    "penalty": [
+      {
+        "type": "recordError",
+        "id": "scadenza-assunzione",
+        "label": "Pratiche di assunzione non chiuse entro i 5 giorni",
+        "cardId": "assunzione-documenti"
+      },
+      { "type": "patience", "amount": -20 },
+      { "type": "phoneMessage", "id": "msg-scadenza-lavoro" }
+    ]
+  },
+  "onStart": [{ "type": "phoneMessage", "id": "msg-offerta-lavoro" }],
+  "onComplete": [{ "type": "phoneMessage", "id": "msg-finale" }]
+}

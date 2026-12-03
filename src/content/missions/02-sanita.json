@@ -1,0 +1,26 @@
+{
+  "id": "sanita",
+  "title": "Il medico non è per sempre",
+  "area": "Sanità",
+  "summary": "Hai spostato la residenza a Borgo Timbro: il vecchio medico di base non è più il tuo. Scegline uno nuovo, entra nel Fascicolo Sanitario Elettronico e scopri chi chiamare quando stai male.",
+  "requires": ["identita-digitale"],
+  "steps": [
+    {
+      "id": "scegli-medico",
+      "title": "Scegli il medico di base",
+      "hint": "All'ASL, sportello Scelta e revoca (lun-ven 8:30-12:30), oppure online dall'app Fascicolo Sanitario con SPID o CIE."
+    },
+    {
+      "id": "accedi-fse",
+      "title": "Entra nel Fascicolo Sanitario Elettronico",
+      "hint": "Apri l'app Fascicolo Sanitario ed entra con SPID o CIE."
+    },
+    {
+      "id": "guardia-medica",
+      "title": "Scopri chi chiamare di notte e nei festivi",
+      "hint": "Sam ha passato una brutta notte: parlagli a casa."
+    }
+  ],
+  "onStart": [{ "type": "phoneMessage", "id": "msg-sanita" }],
+  "onComplete": [{ "type": "startMission", "id": "lavoro" }]
+}

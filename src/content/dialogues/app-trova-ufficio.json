@@ -1,0 +1,61 @@
+{
+  "id": "app-trova-ufficio",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Trova Ufficio",
+      "text": "Che pratica devi sbrigare? Ti dico dove andare e quando. In città diverse orari e regole possono cambiare.",
+      "choices": [
+        { "text": "Carta d'identità (CIE)", "next": "cie" },
+        { "text": "SPID", "next": "spid" },
+        { "text": "Medico di base", "next": "medico" },
+        { "text": "Fascicolo sanitario", "next": "fse" },
+        { "text": "Sto male, di notte o nel weekend", "next": "urgenze" },
+        { "text": "Fototessere e marche da bollo", "next": "tabacchi" },
+        { "text": "ISEE e dichiarazioni", "next": "caf" },
+        { "text": "Lavoro e contratto", "next": "lavoro" },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "cie": {
+      "speaker": "Trova Ufficio",
+      "text": "Comune, Ufficio Anagrafe: lun-ven 9-13, martedì e giovedì anche 15-17. Prima prenota: chiedi all'usciere.",
+      "next": "inizio"
+    },
+    "spid": {
+      "speaker": "Trova Ufficio",
+      "text": "Nessun ufficio pubblico: lo SPID lo rilascia un gestore di identità accreditato, dall'app SPID. Serve un documento valido.",
+      "next": "inizio"
+    },
+    "medico": {
+      "speaker": "Trova Ufficio",
+      "text": "ASL, sportello Scelta e revoca: lun-ven 8:30-12:30. Con SPID o CIE anche online, dall'app Fascicolo Sanitario.",
+      "next": "inizio"
+    },
+    "fse": {
+      "speaker": "Trova Ufficio",
+      "text": "Nessuna coda: è un'app. Entri con SPID o CIE.",
+      "next": "inizio"
+    },
+    "urgenze": {
+      "speaker": "Trova Ufficio",
+      "text": "Problema non urgente di notte, nel weekend o nei festivi: guardia medica, qui al 116117. Emergenza vera: 112, subito.",
+      "next": "inizio"
+    },
+    "tabacchi": {
+      "speaker": "Trova Ufficio",
+      "text": "Tabaccheria: lun-sab 7:30-19:30. Cabina per le fototessere in fondo, accanto al flipper.",
+      "next": "inizio"
+    },
+    "caf": {
+      "speaker": "Trova Ufficio",
+      "text": "CAF / Patronato: lun-ven 9-13 e 14:30-18. Lì ti aiutano con la DSU per l'ISEE, che puoi fare anche online sul sito INPS.",
+      "next": "inizio"
+    },
+    "lavoro": {
+      "speaker": "Trova Ufficio",
+      "text": "Logistica Brambilla S.r.l., Risorse Umane: lun-ven 9-18. Per un parere sul contratto: un sindacato o un consulente del lavoro.",
+      "next": "inizio"
+    }
+  }
+}

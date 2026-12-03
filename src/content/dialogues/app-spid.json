@@ -1,0 +1,112 @@
+{
+  "id": "app-spid",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "App SPID",
+      "text": "SPID, Sistema Pubblico di Identità Digitale: un solo nome utente e una sola password per i servizi online della Pubblica Amministrazione. Iniziamo?",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "spid" }], "next": "attivo" }],
+      "choices": [
+        { "text": "Iniziamo", "next": "gestore" },
+        { "text": "Cos'è un gestore di identità?", "next": "idp" },
+        { "text": "Più tardi", "next": null }
+      ]
+    },
+    "idp": {
+      "speaker": "App SPID",
+      "text": "SPID non lo rilasciano il Comune o l'ASL: lo rilasciano gestori di identità privati, accreditati da AgID. Oggi sono 12. Scegli tu, confrontando modalità e costi su spid.gov.it.",
+      "effects": [{ "type": "unlockCard", "id": "spid" }],
+      "next": "idp-2"
+    },
+    "idp-2": {
+      "speaker": "App SPID",
+      "text": "Il riconoscimento con la CIE è gratuito presso diversi gestori; quello via webcam spesso si paga. E alcuni gestori chiedono un piccolo canone annuo dal secondo anno, altri no.",
+      "next": "inizio"
+    },
+    "gestore": {
+      "speaker": "App SPID",
+      "text": "Scegli come farti riconoscere dal gestore.",
+      "choices": [
+        { "text": "Con la CIE: carta sul telefono e PIN", "next": "cie-check" },
+        {
+          "text": "Via webcam, con la mia carta d'identità di carta",
+          "showIf": [{ "type": "hasDocument", "id": "carta-identita-scaduta" }],
+          "next": "doc-scaduto"
+        },
+        { "text": "Di persona, allo sportello del gestore", "next": "di-persona" },
+        { "text": "Torna indietro", "next": null }
+      ]
+    },
+    "doc-scaduto": {
+      "speaker": "App SPID",
+      "text": "Errore: il documento caricato risulta scaduto. Per attivare SPID serve un documento d'identità valido.",
+      "effects": [
+        { "type": "time", "minutes": 20 },
+        { "type": "patience", "amount": -10 },
+        {
+          "type": "recordError",
+          "id": "spid-documento-scaduto",
+          "label": "SPID con un documento scaduto",
+          "cardId": "spid"
+        }
+      ],
+      "next": "doc-scaduto-2"
+    },
+    "doc-scaduto-2": {
+      "text": "Venti minuti di sorrisi alla webcam, per niente. Prima ti serve un documento valido: la CIE, che si richiede in Comune.",
+      "next": null
+    },
+    "di-persona": {
+      "speaker": "App SPID",
+      "text": "Si può: porti un documento valido a uno sportello del gestore. Ma a Borgo Timbro non ce n'è uno, e con la CIE fai tutto dal divano.",
+      "next": "gestore"
+    },
+    "cie-check": {
+      "speaker": "App SPID",
+      "text": "Per questo riconoscimento serve la CIE, con il suo PIN. Non ce l'hai ancora: la richiedi in Comune, all'Anagrafe.",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "cie" }], "next": "requisiti" }],
+      "next": null
+    },
+    "requisiti": {
+      "speaker": "App SPID",
+      "text": "Appoggia la CIE al telefono e inserisci il PIN... bip! Ora servono il codice fiscale dalla tessera sanitaria, un'email e un numero di cellulare tuoi.",
+      "choices": [
+        {
+          "text": "Inserisco i dati e confermo il codice via SMS",
+          "effects": [{ "type": "time", "minutes": 15 }],
+          "next": "livelli"
+        },
+        { "text": "Lo finisco più tardi", "next": null }
+      ]
+    },
+    "livelli": {
+      "speaker": "App SPID",
+      "text": "Scegli una password. SPID ha 3 livelli: 1, solo password; 2, password più un codice temporaneo o una notifica in app; 3, con un dispositivo in più, come una smart card. Per quasi tutto basta il 2.",
+      "next": "attivato"
+    },
+    "attivato": {
+      "speaker": "App SPID",
+      "text": "Il tuo SPID è attivo! Conserva bene le credenziali: sono la tua identità, non prestarle a nessuno.",
+      "effects": [
+        { "type": "giveDocument", "id": "spid" },
+        { "type": "completeStep", "missionId": "identita-digitale", "stepId": "attiva-spid" },
+        { "type": "unlockCard", "id": "spid" }
+      ],
+      "next": "cieid"
+    },
+    "cieid": {
+      "speaker": "App SPID",
+      "text": "Lo sapevi? Con la CIE e l'app CieID entri negli stessi servizi anche senza SPID. Avere tutti e due ti dà una strada di riserva.",
+      "effects": [{ "type": "unlockCard", "id": "cie-pin-cieid" }],
+      "next": null
+    },
+    "attivo": {
+      "speaker": "App SPID",
+      "text": "Il tuo SPID è attivo. Usalo per IO, Fascicolo Sanitario, INPS, banca e università.",
+      "choices": [
+        { "text": "Cos'è un gestore di identità?", "next": "idp" },
+        { "text": "Chiudi", "next": null }
+      ]
+    }
+  }
+}

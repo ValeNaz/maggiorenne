@@ -1,0 +1,113 @@
+{
+  "id": "app-fascicolo",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Fascicolo Sanitario Elettronico della tua Regione. Come vuoi accedere?",
+      "branches": [
+        {
+          "if": [
+            { "type": "lacksDocument", "id": "spid" },
+            { "type": "lacksDocument", "id": "cie" }
+          ],
+          "next": "no-accesso"
+        }
+      ],
+      "choices": [
+        { "text": "SPID", "showIf": [{ "type": "hasDocument", "id": "spid" }], "next": "login" },
+        {
+          "text": "CIE con l'app CieID",
+          "showIf": [{ "type": "hasDocument", "id": "cie" }],
+          "next": "login"
+        },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "no-accesso": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Per entrare servono SPID, CIE oppure la tessera sanitaria attivata come CNS, con un lettore. Prima sistema la tua identità digitale.",
+      "next": null
+    },
+    "login": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Accesso effettuato. Qui trovi referti, ricette elettroniche, vaccinazioni ed esenzioni: la tua storia sanitaria in un posto solo.",
+      "effects": [
+        { "type": "completeStep", "missionId": "sanita", "stepId": "accedi-fse" },
+        { "type": "unlockCard", "id": "fse" }
+      ],
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Cosa vuoi fare?",
+      "choices": [
+        {
+          "text": "Scegli il medico online",
+          "showIf": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "scegli-medico" }
+          ],
+          "next": "online-1"
+        },
+        { "text": "Chi è il mio medico?", "next": "mio-medico" },
+        { "text": "Chi può vedere il mio fascicolo?", "next": "privacy" },
+        { "text": "Esci", "next": null }
+      ]
+    },
+    "online-1": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Scelta del medico online. Risulti residente a Borgo Timbro: puoi scegliere tra i medici del tuo ambito. In alcune Regioni la prima scelta si fa solo allo sportello: qui si può anche online.",
+      "effects": [{ "type": "unlockCard", "id": "medico-scelta" }],
+      "choices": [
+        {
+          "text": "Dott.ssa Esposito, studio vicino casa",
+          "effects": [{ "type": "setFlag", "id": "medico-esposito" }],
+          "next": "online-ok"
+        },
+        {
+          "text": "Dott. Ferri, solo di mattina",
+          "effects": [{ "type": "setFlag", "id": "medico-ferri" }],
+          "next": "online-ok"
+        },
+        { "text": "Dott. Rinaldi", "next": "online-pieno" },
+        { "text": "Ci penso", "next": "menu" }
+      ]
+    },
+    "online-pieno": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Il Dott. Rinaldi ha raggiunto il numero massimo di assistiti: non accetta nuovi pazienti. Scegline un altro.",
+      "next": "online-1"
+    },
+    "online-ok": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Scelta registrata, senza code. Puoi scaricare la ricevuta quando vuoi. Il medico lo puoi cambiare di nuovo, se non ti trovi bene.",
+      "effects": [{ "type": "completeStep", "missionId": "sanita", "stepId": "scegli-medico" }],
+      "next": "menu"
+    },
+    "mio-medico": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Nessun medico di base assegnato in questa ASL. Sceglilo allo sportello Scelta e revoca o, dove possibile, online.",
+      "branches": [
+        { "if": [{ "type": "flag", "id": "medico-esposito" }], "next": "medico-e" },
+        { "if": [{ "type": "flag", "id": "medico-ferri" }], "next": "medico-f" }
+      ],
+      "next": "menu"
+    },
+    "medico-e": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Il tuo medico di medicina generale: Dott.ssa Esposito. Studio in via dei Timbri 4, riceve di pomeriggio.",
+      "next": "menu"
+    },
+    "medico-f": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "Il tuo medico di medicina generale: Dott. Ferri. Studio in piazza del Protocollo 1, riceve solo di mattina.",
+      "next": "menu"
+    },
+    "privacy": {
+      "speaker": "Fascicolo Sanitario",
+      "text": "I documenti entrano nel fascicolo in automatico, ma i medici possono consultarlo solo con il tuo consenso, salvo emergenze. Hai appena compiuto 18 anni: conferma tu i consensi dati dai tuoi genitori.",
+      "next": "menu"
+    }
+  }
+}

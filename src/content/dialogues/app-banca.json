@@ -1,0 +1,74 @@
+{
+  "id": "app-banca",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Banca del Borgo",
+      "text": "Banca del Borgo: apri un conto online in pochi minuti. Ti servono un documento valido, il codice fiscale e lo SPID per farti riconoscere.",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "iban-personale" }], "next": "home" }],
+      "choices": [{ "text": "Apri un conto", "next": "check" }, { "text": "Chiudi", "next": null }]
+    },
+    "check": {
+      "speaker": "Banca del Borgo",
+      "text": "Mancano dei requisiti: servono un documento d'identità valido, il codice fiscale e lo SPID.",
+      "branches": [
+        {
+          "if": [
+            { "type": "hasDocument", "id": "cie" },
+            { "type": "hasDocument", "id": "tessera-sanitaria" },
+            { "type": "hasDocument", "id": "spid" }
+          ],
+          "next": "tipo"
+        }
+      ],
+      "next": null
+    },
+    "tipo": {
+      "speaker": "Banca del Borgo",
+      "text": "Scegli il tuo conto.",
+      "choices": [
+        { "text": "Conto Zero: canone 0 €, carta di debito inclusa", "next": "intestazione" },
+        { "text": "Conto Oro: canone 12 € al mese, cashback sui gelati", "next": "oro" },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "oro": {
+      "speaker": "Banca del Borgo",
+      "text": "Il Conto Oro costa 144 € l'anno. Per un primo conto spesso basta un canone zero: confronta sempre i costi nel foglio informativo, che ogni banca deve pubblicare.",
+      "choices": [
+        { "text": "Ok, prendo il Conto Zero", "next": "intestazione" },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "intestazione": {
+      "speaker": "Banca del Borgo",
+      "text": "Intestatario del conto: tu. Riconoscimento con SPID... fatto. Firma del contratto... fatta. Che emozione, il primo conto tutto tuo.",
+      "effects": [{ "type": "time", "minutes": 20 }],
+      "next": "iban"
+    },
+    "iban": {
+      "speaker": "Banca del Borgo",
+      "text": "Ecco il tuo IBAN: IT, due cifre di controllo e altri 23 caratteri. 27 in tutto. Dallo a chi ti deve pagare, per esempio a chi ti dà lo stipendio.",
+      "effects": [
+        { "type": "giveDocument", "id": "iban-personale" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "apri-conto" },
+        { "type": "unlockCard", "id": "assunzione-documenti" }
+      ],
+      "next": null
+    },
+    "home": {
+      "speaker": "Banca del Borgo",
+      "text": "Conto Zero, intestato a te. Il tuo IBAN è nella cartellina.",
+      "effects": [{ "type": "completeStep", "missionId": "lavoro", "stepId": "apri-conto" }],
+      "choices": [
+        { "text": "Cos'è esattamente l'IBAN?", "next": "cos-iban" },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "cos-iban": {
+      "speaker": "Banca del Borgo",
+      "text": "L'IBAN identifica il tuo conto: in Italia ha 27 caratteri. Darlo serve a ricevere soldi. Per pagare o prelevare servono altre credenziali, e quelle non si danno a nessuno.",
+      "next": null
+    }
+  }
+}

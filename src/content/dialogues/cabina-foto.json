@@ -1,0 +1,61 @@
+{
+  "id": "cabina-foto",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "text": "Cabina fototessere. Cartello: \"Foto in 3 minuti, 6 €\". Lo sgabello girevole ti guarda con aria di sfida.",
+      "branches": [{ "if": [{ "type": "hasDocument", "id": "fototessera" }], "next": "gia-fatta" }],
+      "choices": [
+        {
+          "text": "Inserisci 6 € e siediti",
+          "showIf": [{ "type": "moneyAtLeast", "amount": 6 }],
+          "next": "posa"
+        },
+        { "text": "Leggi le istruzioni sul vetro", "next": "istruzioni" },
+        { "text": "Vai via", "next": null }
+      ]
+    },
+    "istruzioni": {
+      "text": "\"Per documenti: viso al centro, sguardo in macchina, espressione neutra, bocca chiusa. Niente cappelli né occhiali scuri. Sfondo chiaro.\" Qualcuno ha aggiunto a penna: \"E NIENTE LINGUACCE\".",
+      "effects": [{ "type": "unlockCard", "id": "cie-fototessera" }],
+      "next": "inizio"
+    },
+    "posa": {
+      "speaker": "Cabina fototessere",
+      "text": "Regola lo sgabello. Guarda l'obiettivo. Tre... due...",
+      "choices": [
+        {
+          "text": "Viso scoperto, sguardo dritto, espressione neutra",
+          "effects": [
+            { "type": "money", "amount": -6 },
+            { "type": "time", "minutes": 10 },
+            { "type": "giveDocument", "id": "fototessera" },
+            { "type": "completeStep", "missionId": "identita-digitale", "stepId": "fototessera" }
+          ],
+          "next": "foto-ok"
+        },
+        {
+          "text": "Cappellino, occhiali da sole e linguaccia: è la mia personalità",
+          "effects": [
+            { "type": "money", "amount": -6 },
+            { "type": "time", "minutes": 10 },
+            { "type": "giveDocument", "id": "fototessera-non-conforme" }
+          ],
+          "next": "foto-ko"
+        }
+      ]
+    },
+    "foto-ok": {
+      "text": "Flash! Quattro foto identiche, serie, regolamentari. Hai l'aria di chi sta per fare un colloquio importante.",
+      "next": null
+    },
+    "foto-ko": {
+      "text": "Flash! Quattro foto spettacolari. Per i social, perfette. Per un documento d'identità... lo scoprirai allo sportello.",
+      "next": null
+    },
+    "gia-fatta": {
+      "text": "Hai già quattro fototessere regolamentari nella cartellina. Rifarle sarebbero 6 € buttati.",
+      "next": null
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "app-io",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "App IO",
+      "text": "IO, l'app dei servizi pubblici. Per entrare usa SPID o CIE.",
+      "branches": [
+        {
+          "if": [{ "type": "stepDone", "missionId": "identita-digitale", "stepId": "accedi-io" }],
+          "next": "home"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Entra con SPID",
+          "showIf": [{ "type": "hasDocument", "id": "spid" }],
+          "next": "login"
+        },
+        {
+          "text": "Entra con CIE",
+          "showIf": [{ "type": "hasDocument", "id": "cie" }],
+          "next": "login"
+        },
+        {
+          "text": "Non ho né SPID né CIE",
+          "showIf": [
+            { "type": "lacksDocument", "id": "spid" },
+            { "type": "lacksDocument", "id": "cie" }
+          ],
+          "next": "no-accesso"
+        },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "no-accesso": {
+      "speaker": "App IO",
+      "text": "Senza SPID o CIE non si entra: la CIE si richiede in Comune, lo SPID a un gestore di identità.",
+      "next": null
+    },
+    "login": {
+      "speaker": "App IO",
+      "text": "Accesso riuscito! In IO ricevi messaggi e scadenze dagli enti, paghi gli avvisi pagoPA e puoi tenere la versione digitale di alcuni documenti.",
+      "effects": [
+        { "type": "completeStep", "missionId": "identita-digitale", "stepId": "accedi-io" },
+        { "type": "unlockCard", "id": "app-io" }
+      ],
+      "next": "home"
+    },
+    "home": {
+      "speaker": "App IO",
+      "text": "Hai un messaggio dal Comune di Borgo Timbro.",
+      "choices": [
+        { "text": "Leggi il messaggio", "next": "messaggio" },
+        { "text": "Cos'è il portafoglio documenti?", "next": "documenti" },
+        { "text": "Chiudi", "next": null }
+      ]
+    },
+    "messaggio": {
+      "speaker": "Comune di Borgo Timbro",
+      "text": "Ti diamo il benvenuto! Da oggi ti scriviamo anche qui: scadenze, avvisi e pagamenti, senza buste. Ermenegildo saluta.",
+      "next": "home"
+    },
+    "documenti": {
+      "speaker": "App IO",
+      "text": "Nel portafoglio digitale (IT-Wallet) puoi aggiungere la versione digitale di alcuni documenti, come la patente e la tessera sanitaria. Comodo, ma tieni sempre anche gli originali.",
+      "next": "home"
+    }
+  }
+}

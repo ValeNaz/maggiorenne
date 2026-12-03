@@ -1,0 +1,9 @@
+{
+  "startMoney": 150,
+  "onNewGame": [
+    { "type": "giveDocument", "id": "tessera-sanitaria" },
+    { "type": "giveDocument", "id": "carta-identita-scaduta" },
+    { "type": "startMission", "id": "identita-digitale" },
+    { "type": "phoneMessage", "id": "msg-benvenuto" }
+  ]
+}

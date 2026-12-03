@@ -1,0 +1,119 @@
+{
+  "id": "letto",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "text": "Il tuo letto. Un po' disfatto, molto invitante.",
+      "branches": [
+        {
+          "if": [
+            { "type": "stepDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" },
+            { "type": "flag", "id": "cie-arrivata", "value": false }
+          ],
+          "next": "notte-cie"
+        },
+        {
+          "if": [
+            { "type": "flag", "id": "cie-prenotata" },
+            { "type": "flag", "id": "cie-appuntamento-oggi", "value": false },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "notte-appuntamento"
+        },
+        {
+          "if": [
+            { "type": "flag", "id": "contratto-firmato" },
+            { "type": "flag", "id": "busta-paga-arrivata", "value": false }
+          ],
+          "next": "notte-lavoro"
+        }
+      ],
+      "choices": [
+        { "text": "Dormi fino a domani", "effects": [{ "type": "endDay" }], "next": "buonanotte" },
+        {
+          "text": "Riposati un'oretta",
+          "effects": [{ "type": "time", "minutes": 60 }, { "type": "patience", "amount": 25 }],
+          "next": "pisolino"
+        },
+        { "text": "Non ora", "next": null }
+      ]
+    },
+    "buonanotte": {
+      "text": "Spegni la luce. Domani è un altro giorno, con nuovi sportelli da conquistare.",
+      "next": null
+    },
+    "pisolino": {
+      "text": "Un'ora dopo: occhi riposati, pazienza ricaricata. Il mondo sembra di nuovo un posto gestibile.",
+      "next": null
+    },
+    "notte-appuntamento": {
+      "text": "Domani hai l'appuntamento all'Anagrafe. Prepara la cartellina: fototessera, vecchia carta d'identità, tessera sanitaria, circa 22 €.",
+      "choices": [
+        {
+          "text": "Dormi fino a domani",
+          "effects": [{ "type": "setFlag", "id": "cie-appuntamento-oggi" }, { "type": "endDay" }],
+          "next": "sveglia-appuntamento"
+        },
+        {
+          "text": "Riposati un'oretta",
+          "effects": [{ "type": "time", "minutes": 60 }, { "type": "patience", "amount": 25 }],
+          "next": "pisolino"
+        },
+        { "text": "Non ora", "next": null }
+      ]
+    },
+    "sveglia-appuntamento": {
+      "text": "Sveglia! Oggi è il giorno dell'appuntamento. L'Anagrafe apre alle 9 e chiude alle 13: non fare tardi.",
+      "next": null
+    },
+    "notte-cie": {
+      "text": "La tua CIE è in stampa al Poligrafico dello Stato. Nella realtà arriva entro 6 giorni lavorativi: qui il tempo corre più veloce.",
+      "choices": [
+        {
+          "text": "Dormi e lascia lavorare il Poligrafico",
+          "effects": [
+            { "type": "setFlag", "id": "cie-arrivata" },
+            { "type": "phoneMessage", "id": "msg-cie-arrivata" },
+            { "type": "endDay" }
+          ],
+          "next": "sveglia-cie"
+        },
+        {
+          "text": "Riposati un'oretta",
+          "effects": [{ "type": "time", "minutes": 60 }, { "type": "patience", "amount": 25 }],
+          "next": "pisolino"
+        },
+        { "text": "Non ora", "next": null }
+      ]
+    },
+    "sveglia-cie": {
+      "text": "Passano i giorni. Poi, una mattina, suona il campanello... e vibra il telefono. Sam ti scrive: c'è il postino alla porta.",
+      "next": null
+    },
+    "notte-lavoro": {
+      "text": "Le prime settimane in magazzino: scatoloni, scanner e colleghi simpatici. Il primo stipendio arriva a fine mese.",
+      "choices": [
+        {
+          "text": "Dormi fino al giorno di paga",
+          "effects": [
+            { "type": "setFlag", "id": "busta-paga-arrivata" },
+            { "type": "giveDocument", "id": "busta-paga" },
+            { "type": "phoneMessage", "id": "msg-busta-paga" },
+            { "type": "endDay" }
+          ],
+          "next": "sveglia-paga"
+        },
+        {
+          "text": "Riposati un'oretta",
+          "effects": [{ "type": "time", "minutes": 60 }, { "type": "patience", "amount": 25 }],
+          "next": "pisolino"
+        },
+        { "text": "Non ora", "next": null }
+      ]
+    },
+    "sveglia-paga": {
+      "text": "È fine mese! Sul telefono c'è una notifica: il tuo primo cedolino è nell'app Portale Brambilla.",
+      "next": null
+    }
+  }
+}

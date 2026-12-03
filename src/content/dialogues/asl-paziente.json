@@ -1,0 +1,50 @@
+{
+  "id": "asl-paziente",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Signora Pina",
+      "text": "Ciao, giovane! Hai preso il numero? Io sono qui dalle sette. Pina, piacere. Col mio numero faccio in tempo a raccontarti tutta la mia vita.",
+      "choices": [
+        { "text": "Cosa serve per scegliere il medico?", "next": "medico" },
+        { "text": "Lei sa cos'è il 116117?", "next": "guardia" },
+        { "text": "Com'è il pronto soccorso, qui?", "next": "ps" },
+        { "text": "Ma perché non fa le cose online?", "next": "online" },
+        { "text": "Buona attesa, signora", "next": null }
+      ]
+    },
+    "altro": {
+      "speaker": "Signora Pina",
+      "text": "Vuoi sapere altro? Tanto stanno servendo il 41 e io ho il 70.",
+      "choices": [
+        { "text": "Cosa serve per scegliere il medico?", "next": "medico" },
+        { "text": "Lei sa cos'è il 116117?", "next": "guardia" },
+        { "text": "Com'è il pronto soccorso, qui?", "next": "ps" },
+        { "text": "Ma perché non fa le cose online?", "next": "online" },
+        { "text": "Buona attesa, signora", "next": null }
+      ]
+    },
+    "medico": {
+      "speaker": "Signora Pina",
+      "text": "Documento valido e tessera sanitaria, poi scegli dalla lista. Ma se hai lo SPID lo fai pure da casa col telefono, beato te. Io vengo qui per socializzare.",
+      "next": "altro"
+    },
+    "guardia": {
+      "speaker": "Signora Pina",
+      "text": "Certo! Di notte e nei festivi c'è la guardia medica: qui la chiami al 116117, gratis. Mio nipote ci ha chiamato per la febbre e gli hanno spiegato tutto. Non è il numero delle emergenze, eh: per quelle c'è il 112.",
+      "effects": [{ "type": "unlockCard", "id": "guardia-medica" }],
+      "next": "altro"
+    },
+    "ps": {
+      "speaker": "Signora Pina",
+      "text": "L'anno scorso, caviglia storta: codice verde, quattro ore. Al triage non conta chi arriva prima, conta chi sta peggio. Giusto così. Io intanto ho finito un romanzo.",
+      "effects": [{ "type": "unlockCard", "id": "pronto-soccorso" }],
+      "next": "altro"
+    },
+    "online": {
+      "speaker": "Signora Pina",
+      "text": "Mio nipote mi ha fatto lo SPID, eh! Ma qui ci sono Marisa, la macchinetta del caffè e la signora Iole. Online mica c'è la signora Iole.",
+      "next": "altro"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "cie-richiesta",
+    "title": "Come si richiede la CIE",
+    "area": "Identità digitale",
+    "body": "La carta d'identità elettronica (CIE) si richiede all'Anagrafe: di solito nel Comune di residenza o di dimora, ma la può rilasciare qualsiasi Comune. Molti Comuni ricevono solo su appuntamento, anche tramite il portale Prenotazioni CIE del Ministero dell'Interno.\n\nPorta una fototessera, la tessera sanitaria (o il codice fiscale) e il vecchio documento, che consegni all'operatore. La CIE arriva entro 6 giorni lavorativi per raccomandata da consegnare a te di persona, oppure la ritiri in Comune.\n\nDal 3 agosto 2026 le carte d'identità cartacee non valgono più per l'espatrio: vanno sostituite con la CIE.",
+    "source": {
+      "name": "Ministero dell'Interno — Carta d'identità elettronica",
+      "url": "https://www.cartaidentita.interno.gov.it/richiedi/rilascio-e-rinnovo-in-italia/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "cie-fototessera",
+    "title": "La fototessera giusta",
+    "area": "Identità digitale",
+    "body": "Per la CIE serve una fototessera su carta, nello stesso formato usato per il passaporto. Deve servire a riconoscerti: foto recente e a fuoco, sfondo chiaro e uniforme, viso frontale e ben visibile, espressione neutra e bocca chiusa. Niente cappelli, niente occhiali scuri, niente filtri.\n\nUna foto \"creativa\" viene rifiutata allo sportello, e spesso vuol dire perdere l'appuntamento e tornare un altro giorno.\n\nLe cabine automatiche di solito hanno un'opzione apposta per i documenti: leggi le istruzioni prima di sederti. In caso di dubbio, chiedi al tuo Comune.",
+    "source": {
+      "name": "Ministero dell'Interno — Carta d'identità elettronica",
+      "url": "https://www.cartaidentita.interno.gov.it/richiedi/rilascio-e-rinnovo-in-italia/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "cie-costo",
+    "title": "Quanto costa la CIE",
+    "area": "Identità digitale",
+    "body": "La CIE costa 16,79 € di corrispettivo per lo Stato, più i diritti fissi e di segreteria del Comune. In genere il totale è di circa 22 € (spesso 22,21 €), ma l'importo esatto dipende dal Comune; il duplicato per furto o smarrimento costa di più.\n\nSi paga allo sportello oppure in anticipo, se il tuo Comune lo chiede: in quel caso porta la ricevuta del pagamento.\n\nPer la CIE non serve una marca da bollo: comprarla \"per sicurezza\" è solo una spesa in più. Tieni invece qualche euro di margine: senza pagamento la richiesta non parte.",
+    "source": {
+      "name": "Ministero dell'Interno — Carta d'identità elettronica",
+      "url": "https://www.cartaidentita.interno.gov.it/richiedi/rilascio-e-rinnovo-in-italia/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "cie-pin-cieid",
+    "title": "PIN, PUK e app CieID",
+    "area": "Identità digitale",
+    "body": "La CIE ha un PIN e un PUK. La prima metà di ciascun codice è sulla ricevuta che ti dà il Comune quando la richiedi; la seconda metà arriva insieme alla carta. Conservali lontano dalla carta, come quelli del bancomat.\n\nCon il PIN la CIE diventa una chiave per i servizi online: con l'app CieID e uno smartphone con NFC entri nei siti della Pubblica Amministrazione, anche senza SPID. Se blocchi il PIN, lo sblocchi con il PUK.\n\nFinché la CIE non ti viene consegnata, la ricevuta vale come documento di riconoscimento.",
+    "source": {
+      "name": "Ministero dell'Interno — Codici PIN e PUK della CIE",
+      "url": "https://www.cartaidentita.interno.gov.it/info-utili/codici-di-sicurezza-pin-e-puk/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "spid",
+    "title": "SPID: chi lo rilascia e cosa serve",
+    "area": "Identità digitale",
+    "body": "SPID è l'identità digitale per entrare nei servizi online della Pubblica Amministrazione e di molti privati. Non lo rilasciano il Comune o l'ASL: lo rilasciano gestori di identità accreditati da AgID (oggi sono 12), e scegli tu quale.\n\nDa maggiorenne ti servono un documento d'identità italiano valido, la tessera sanitaria o il codice fiscale, un'email e un numero di cellulare personali. Un documento scaduto non va bene.\n\nIl riconoscimento si fa di persona, via webcam oppure con CIE, CNS o firma digitale. Alcune modalità sono gratuite, altre a pagamento, e alcuni gestori chiedono un piccolo canone annuo dopo il primo anno: confronta prima di scegliere.",
+    "source": {
+      "name": "SPID — Come attivare SPID",
+      "url": "https://www.spid.gov.it/cos-e-spid/come-attivare-spid/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "app-io",
+    "title": "L'app IO",
+    "area": "Identità digitale",
+    "body": "IO è l'app dei servizi pubblici. Ci entri con SPID o con la CIE e da lì ricevi i messaggi di Comuni ed enti (scadenze, avvisi, comunicazioni) e paghi gli avvisi pagoPA, tenendo le ricevute in un posto solo.\n\nNel portafoglio digitale dell'app (IT-Wallet) puoi aggiungere la versione digitale di alcuni documenti, come la patente e la tessera sanitaria.\n\nAttiva le notifiche: un messaggio in app arriva prima di una lettera, e ti aiuta a non perdere una scadenza. IO non sostituisce SPID o CIE: li usa per sapere che sei proprio tu.",
+    "source": {
+      "name": "IO, l'app dei servizi pubblici",
+      "url": "https://ioapp.it/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "medico-scelta",
+    "title": "Scegliere il medico di base",
+    "area": "Sanità",
+    "body": "Chi è iscritto al Servizio Sanitario Nazionale sceglie un medico di medicina generale tra quelli disponibili nella propria ASL di residenza. Ogni medico ha un numero massimo di assistiti: se l'ha raggiunto, non può prenderti.\n\nLa scelta si fa allo sportello Scelta e revoca dell'ASL, con documento d'identità e tessera sanitaria (se hai cambiato Comune, può servire la prova della nuova residenza). In molte Regioni si fa anche online con SPID, CIE o CNS, ma le regole cambiano: a volte la prima scelta va fatta allo sportello.\n\nSe non ti trovi bene, puoi revocare la scelta e cambiare medico. Il Comune, invece, non se ne occupa.",
+    "source": {
+      "name": "Regione Piemonte — Medico di famiglia e pediatra",
+      "url": "https://www.regione.piemonte.it/web/temi/sanita/accesso-ai-servizi-sanitari/medico-famiglia-pediatra-libera-scelta"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "medico-domicilio",
+    "title": "Residenza o domicilio sanitario?",
+    "area": "Sanità",
+    "body": "La residenza è dove risulti all'Anagrafe; il domicilio è dove vivi davvero. Di regola il medico di base si sceglie dove sei residente.\n\nSe vivi in un'altra città per lavoro, studio o salute senza spostare la residenza, puoi chiedere l'iscrizione temporanea: da 3 mesi a un anno, rinnovabile. Di solito revochi il medico della residenza e porti all'ASL del domicilio il certificato di revoca, documento, tessera sanitaria e la prova del motivo (iscrizione, contratto o autocertificazione, secondo la Regione).\n\nLe regole cambiano da Regione a Regione: chiedi alla tua ASL.",
+    "source": {
+      "name": "Regione Piemonte — Assistenza sanitaria ai non residenti",
+      "url": "https://www.regione.piemonte.it/web/temi/sanita/accesso-ai-servizi-sanitari/assistenza-sanitaria-ai-non-residenti"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "fse",
+    "title": "Il Fascicolo Sanitario Elettronico",
+    "area": "Sanità",
+    "body": "Il Fascicolo Sanitario Elettronico (FSE) raccoglie la tua storia sanitaria: referti, verbali di pronto soccorso, lettere di dimissione, ricette elettroniche, vaccinazioni, esenzioni e il profilo sanitario sintetico scritto dal tuo medico di base.\n\nCi entri con SPID, CIE o tessera sanitaria attivata (TS-CNS), dal portale della tua Regione o partendo da fascicolosanitario.gov.it. I medici possono consultarlo solo con il tuo consenso, salvo le emergenze.\n\nAppena compi 18 anni, i consensi dati dai tuoi genitori vanno confermati da te: controllali nella sezione dedicata.",
+    "source": {
+      "name": "Fascicolo Sanitario Elettronico — Cosa contiene",
+      "url": "https://www.fascicolosanitario.gov.it/portale/cosa-contiene"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "guardia-medica",
+    "title": "Guardia medica, 116117 o 112?",
+    "area": "Sanità",
+    "body": "Di notte, nei weekend e nei festivi il tuo medico non riceve, ma puoi chiedere aiuto alla guardia medica (continuità assistenziale): di solito dalle 20 alle 8 nei giorni feriali e dalle 10 del giorno prefestivo alle 8 del giorno dopo il festivo.\n\nIn molte Regioni la raggiungi al 116117, numero gratuito per le cure mediche non urgenti; dove non è ancora attivo, trovi il numero sul sito della tua ASL.\n\nPer le emergenze vere, come dolore al petto, fatica a respirare o un incidente, chiama subito il 112, o il 118 dove il 112 non è ancora attivo.",
+    "source": {
+      "name": "Ministero della Salute — Numero europeo 116117",
+      "url": "https://www.salute.gov.it/new/it/tema/nuova-assistenza-distrettuale/numero-europeo-cure-non-urgenti-116117/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "pronto-soccorso",
+    "title": "Il triage del pronto soccorso",
+    "area": "Sanità",
+    "body": "Al pronto soccorso non si entra in ordine di arrivo: al triage un infermiere valuta quanto è urgente il tuo caso e ti assegna un codice. Le linee guida nazionali ne prevedono cinque: 1 rosso (emergenza), 2 arancione (urgenza), 3 azzurro (urgenza differibile), 4 verde (urgenza minore), 5 bianco (non urgenza).\n\nCon un codice bianco puoi aspettare ore, e se la visita non finisce con un ricovero di norma paghi un ticket, spesso 25 €: importi ed esenzioni variano per Regione.\n\nPer i problemi non urgenti la strada giusta è il medico di base o la guardia medica.",
+    "source": {
+      "name": "Ministero della Salute — Linee di indirizzo nazionali sul triage intraospedaliero",
+      "url": "https://www.salute.gov.it/new/it/pubblicazione/linee-di-indirizzo-nazionali-sul-triage-intraospedaliero/"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "assunzione-documenti",
+    "title": "Assunzione: documenti e IBAN",
+    "area": "Lavoro",
+    "body": "Per assumerti l'azienda ti chiede di solito documento d'identità, codice fiscale e IBAN. Ha fretta per un motivo: deve comunicare l'assunzione con la comunicazione obbligatoria (modello UniLav) entro il giorno prima che inizi a lavorare.\n\nDal 1° luglio 2018 lo stipendio non si può pagare in contanti: serve un bonifico sul conto che indichi tu, o un altro strumento tracciabile. La legge non impone che il conto sia tuo, ma i soldi finiscono a chi intesta il conto: per questo le aziende chiedono un conto intestato o cointestato a te.\n\nAprire un conto tuo è il primo passo per ricevere ciò che guadagni.",
+    "source": {
+      "name": "Ispettorato Nazionale del Lavoro — Circolare n. 2/2018",
+      "url": "https://www.ispettorato.gov.it/files/2023/01/Circolare-n-2-del-25012018-Legge-di-Bilancio.pdf"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "contratto-trasparenza",
+    "title": "Prima di firmare, leggi",
+    "area": "Lavoro",
+    "body": "Il contratto è un impegno: firmarlo senza leggerlo vuol dire accettare condizioni che non conosci. Per legge (decreto trasparenza, D.Lgs. 104/2022) il datore di lavoro deve darti per iscritto le informazioni essenziali: luogo di lavoro, mansione e livello, data di inizio, tipo e durata del contratto, periodo di prova, ferie, retribuzione e sue voci, orario, contratto collettivo applicato.\n\nControlla che corrispondano a quanto detto al colloquio. Se qualcosa non è chiaro, chiedi prima di firmare: è un tuo diritto. Puoi farti aiutare da un sindacato o da un consulente del lavoro.",
+    "source": {
+      "name": "Normattiva — D.Lgs. 104/2022, art. 4",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-06-27;104~art4"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "contratto-tipi",
+    "title": "Apprendistato o tempo determinato?",
+    "area": "Lavoro",
+    "body": "L'apprendistato professionalizzante è per chi ha tra 18 e 29 anni: è un contratto a tempo indeterminato con formazione. La durata della formazione la stabilisce il CCNL, al massimo 3 anni (5 per alcuni profili artigiani), e l'inquadramento può partire fino a due livelli sotto. Finita la formazione, se nessuno recede, il rapporto continua. Anche i contributi a tuo carico sono più bassi.\n\nIl tempo determinato invece ha una scadenza: fino a 12 mesi non serve una motivazione (causale), oltre e fino a 24 sì.\n\nNessuno dei due è \"sbagliato\": conta capire cosa firmi.",
+    "source": {
+      "name": "Normattiva — D.Lgs. 81/2015 (apprendistato)",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;81~art44"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "periodo-prova",
+    "title": "Il periodo di prova",
+    "area": "Lavoro",
+    "body": "Molti contratti iniziano con un periodo di prova, che deve essere scritto nel contratto. Non può superare i 6 mesi; nei contratti a tempo determinato è più corto e proporzionato alla durata: dal 2025, un giorno di lavoro effettivo ogni 15 di calendario, con un minimo e un massimo.\n\nDurante la prova sia tu sia l'azienda potete interrompere il rapporto senza preavviso. Finita la prova, l'assunzione diventa definitiva e il periodo lavorato conta per l'anzianità.\n\nLa prova serve anche a te: è il momento per capire se quel lavoro fa per te.",
+    "source": {
+      "name": "Normattiva — D.Lgs. 104/2022, art. 7",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-06-27;104~art7"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "ral-mensilita",
+    "title": "RAL, lordo e netto",
+    "area": "Lavoro",
+    "body": "La RAL (Retribuzione Annua Lorda) è quanto guadagni in un anno prima di contributi e tasse. Si divide per il numero di mensilità: dodici più la tredicesima, che arriva a dicembre, e in alcuni contratti collettivi anche la quattordicesima, di solito in estate.\n\nIl netto è ciò che arriva davvero sul conto: dal lordo si tolgono i contributi a tuo carico (per un apprendista sono più bassi) e l'IRPEF, l'imposta sul reddito a scaglioni. Nel 2026 è al 23% fino a 28.000 €, poi 33% e 43%, ridotta dalle detrazioni.\n\nQuando confronti due offerte, chiedi sempre RAL e numero di mensilità.",
+    "source": {
+      "name": "Agenzia delle Entrate — IRPEF, aliquote e calcolo",
+      "url": "https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "busta-paga",
+    "title": "La busta paga e il TFR",
+    "area": "Lavoro",
+    "body": "La busta paga (o cedolino) parte dal lordo del mese e mostra le trattenute: i contributi INPS a tuo carico, l'IRPEF e, a seconda dei casi, le addizionali regionale e comunale. Quello che resta è il netto, che ricevi sul conto.\n\nIn fondo trovi il TFR, il trattamento di fine rapporto: ogni anno si accantona circa la retribuzione annua divisa per 13,5, e lo ricevi quando il rapporto finisce, a meno che non vada a un fondo pensione.\n\nNovità: dal 1° luglio 2026 chi è assunto per la prima volta nel privato viene iscritto in automatico al fondo pensione del proprio contratto collettivo e ha 60 giorni per rinunciare.",
+    "source": {
+      "name": "Ministero del Lavoro — Previdenza complementare, novità 2026",
+      "url": "https://lavoro.gov.it/previdenza-complementare/comunicazione/notizie/previdenza-complementare-le-novita-della-legge-di-bilancio-2026-legge-1992025-vigore-dal-1deg-luglio-2026"
+    },
+    "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "isee-dsu",
+    "title": "ISEE e DSU",
+    "area": "Lavoro",
+    "body": "L'ISEE (Indicatore della Situazione Economica Equivalente) misura redditi e patrimonio del tuo nucleo familiare, tenendo conto di quante persone lo compongono. Serve per borse di studio, tasse universitarie ridotte, bonus e agevolazioni.\n\nSi ottiene con la DSU (Dichiarazione Sostitutiva Unica): online sul sito INPS, anche precompilata, con SPID, CIE o CNS, oppure tramite un CAF. Servono, tra l'altro, documenti e codici fiscali del nucleo, redditi e patrimonio di due anni prima, compresi saldo e giacenza media dei conti.\n\nL'ISEE vale fino al 31 dicembre. Se vivi fuori casa ma sei a carico dei tuoi genitori, senza coniuge né figli, resti nel loro nucleo.",
+    "source": {
+      "name": "INPS — Portale unico ISEE",
+      "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html"
+    },
+    "verifiedOn": "2026-12-03"
+  }
+]

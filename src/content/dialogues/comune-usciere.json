@@ -1,0 +1,83 @@
+{
+  "id": "comune-usciere",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Gino (usciere)",
+      "text": "Buongiorno! Il numerino è lì. Stanno servendo il 12, lei ha il 47. Porti pazienza: è l'unica cosa che qui non si prenota.",
+      "choices": [
+        {
+          "text": "Devo fare la carta d'identità elettronica",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "prenota"
+        },
+        { "text": "Dove si sceglie il medico di base?", "next": "medico" },
+        { "text": "E lo SPID, si fa qui?", "next": "spid" },
+        { "text": "Che orari fate?", "next": "orari" },
+        { "text": "Che si dice in fila?", "next": "fila" },
+        { "text": "Arrivederci", "next": null }
+      ]
+    },
+    "prenota": {
+      "speaker": "Gino (usciere)",
+      "text": "Per la CIE qui si va su appuntamento. Glielo segno io: primo posto libero, domani mattina. Si può prenotare anche online, sul portale Prenotazioni CIE del Ministero, nei Comuni che aderiscono.",
+      "branches": [
+        { "if": [{ "type": "flag", "id": "cie-appuntamento-oggi" }], "next": "prenota-oggi" },
+        { "if": [{ "type": "flag", "id": "cie-prenotata" }], "next": "prenota-domani" }
+      ],
+      "effects": [
+        { "type": "setFlag", "id": "cie-prenotata" },
+        { "type": "time", "minutes": 10 },
+        { "type": "unlockCard", "id": "cie-richiesta" }
+      ],
+      "next": "prenota-cosa"
+    },
+    "prenota-cosa": {
+      "speaker": "Gino (usciere)",
+      "text": "Porti una fototessera recente, la vecchia carta d'identità e la tessera sanitaria. E circa 22 €, si paga allo sportello. Niente marca da bollo, eh: me lo chiedono tutti.",
+      "next": null
+    },
+    "prenota-oggi": {
+      "speaker": "Gino (usciere)",
+      "text": "Ma il suo appuntamento è oggi! Vada allo Sportello Anagrafe, la chiamano per nome. Miracoli della prenotazione.",
+      "next": null
+    },
+    "prenota-domani": {
+      "speaker": "Gino (usciere)",
+      "text": "È già in agenda per il prossimo giorno utile, di mattina. Oggi può solo ammirare la coda. Vada a casa e si riposi.",
+      "next": null
+    },
+    "medico": {
+      "speaker": "Gino (usciere)",
+      "text": "Il medico di base? All'ASL, ufficio Scelta e revoca. Oppure online, se ha lo SPID. Qui facciamo anagrafe: nascite, residenze, carte d'identità.",
+      "next": null
+    },
+    "spid": {
+      "speaker": "Gino (usciere)",
+      "text": "Lo SPID non lo fa il Comune: lo rilascia un gestore di identità, quasi sempre online. Però le serve un documento valido. Indovini un po' dove si fa la carta d'identità?",
+      "next": null
+    },
+    "orari": {
+      "speaker": "Gino (usciere)",
+      "text": "Anagrafe: dal lunedì al venerdì, dalle 9 alle 13. Martedì e giovedì anche dalle 15 alle 17. Il sabato e la domenica riposa pure Ermenegildo.",
+      "next": "orari-2"
+    },
+    "orari-2": {
+      "speaker": "Gino (usciere)",
+      "text": "Ermenegildo è il timbro della signora Ornella. Non chieda.",
+      "next": null
+    },
+    "fila": {
+      "speaker": "Gino (usciere)",
+      "text": "Quello col cappotto è qui dal 2019 per un certificato. Scherzo. Forse.",
+      "next": "fila-2"
+    },
+    "fila-2": {
+      "speaker": "Gino (usciere)",
+      "text": "Consiglio da usciere: venga coi documenti giusti e la fila diventa la parte facile. Il vero nemico è il \"manca un documento\".",
+      "next": null
+    }
+  }
+}

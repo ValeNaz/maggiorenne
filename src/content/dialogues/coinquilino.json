@@ -1,0 +1,350 @@
+{
+  "id": "coinquilino",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Sam",
+      "text": "Ehi! Il frigo è mezzo vuoto, ma la vita è piena. Che si dice?",
+      "branches": [
+        {
+          "if": [
+            { "type": "flag", "id": "cie-arrivata" },
+            { "type": "lacksDocument", "id": "cie" }
+          ],
+          "next": "posta-cie"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "guardia-medica" }
+          ],
+          "next": "notte-1"
+        }
+      ],
+      "choices": [
+        { "text": "Che devo fare adesso?", "next": "consiglio" },
+        { "text": "Mi presti qualche euro?", "next": "prestito" },
+        {
+          "text": "Tu come hai fatto col medico, da fuorisede?",
+          "showIf": [{ "type": "missionStatus", "id": "identita-digitale", "status": "completed" }],
+          "next": "fuorisede-1"
+        },
+        { "text": "Niente, a dopo!", "next": null }
+      ]
+    },
+    "posta-cie": {
+      "speaker": "Sam",
+      "text": "Eccoti! Il postino ha una raccomandata per te dal Poligrafico dello Stato. Dice che va consegnata solo a te, di persona. Io ho provato a firmare, mi ha guardato malissimo.",
+      "next": "posta-cie-firma"
+    },
+    "posta-cie-firma": {
+      "text": "Firmi la ricevuta. Il postino ti consegna la busta: dentro c'è la tua CIE e la lettera con la seconda metà di PIN e PUK.",
+      "effects": [
+        { "type": "giveDocument", "id": "cie" },
+        { "type": "completeStep", "missionId": "identita-digitale", "stepId": "ritira-cie" },
+        { "type": "unlockCard", "id": "cie-pin-cieid" }
+      ],
+      "next": "posta-cie-2"
+    },
+    "posta-cie-2": {
+      "speaker": "Sam",
+      "text": "Unisci le due metà del PIN: la prima è sulla ricevuta del Comune. Con quel PIN la CIE ti fa entrare anche online. E ora puoi fare lo SPID dal telefono!",
+      "next": null
+    },
+    "notte-1": {
+      "speaker": "Sam",
+      "text": "Scusa la faccia. Stanotte alle due: febbre a 38, mal di gola, brividi. Il mio medico era chiuso, ovvio. E io lì, sul divano, a non sapere chi chiamare.",
+      "next": "notte-2"
+    },
+    "notte-2": {
+      "speaker": "Sam",
+      "text": "Respiravo bene, niente dolori strani. Solo uno straccio. Tu al posto mio cosa avresti fatto?",
+      "choices": [
+        {
+          "text": "Pronto soccorso, subito",
+          "effects": [
+            {
+              "type": "recordError",
+              "id": "pronto-soccorso-improprio",
+              "label": "Pronto soccorso per un problema non urgente",
+              "cardId": "guardia-medica"
+            }
+          ],
+          "next": "notte-ps"
+        },
+        { "text": "Avrei chiamato la guardia medica", "next": "notte-giusto" },
+        { "text": "Avrei aspettato lunedì senza dire niente", "next": "notte-aspetta" }
+      ]
+    },
+    "notte-ps": {
+      "speaker": "Sam",
+      "text": "Ci ho pensato anch'io! Poi mi sono ricordato che il pronto soccorso è per le urgenze vere. Con 38 di febbre avrei aspettato ore, giustamente, dietro a chi stava peggio.",
+      "next": "notte-spiega"
+    },
+    "notte-aspetta": {
+      "speaker": "Sam",
+      "text": "Si può, se stai bene. Ma non serve soffrire in silenzio: anche di notte c'è qualcuno che ti risponde.",
+      "next": "notte-spiega"
+    },
+    "notte-giusto": {
+      "speaker": "Sam",
+      "text": "Esatto, ho fatto così! Mi ha risposto un medico: due domande, due consigli e \"senti il tuo medico in mattinata\". Poi ho dormito come un sasso.",
+      "next": "notte-spiega"
+    },
+    "notte-spiega": {
+      "speaker": "Sam",
+      "text": "Riassunto da coinquilino: di notte, nei weekend e nei festivi c'è la guardia medica. Qui risponde al 116117, gratis. Ma è un'emergenza vera, tipo dolore al petto o fatica a respirare? Allora 112, subito.",
+      "effects": [
+        { "type": "unlockCard", "id": "guardia-medica" },
+        { "type": "completeStep", "missionId": "sanita", "stepId": "guardia-medica" }
+      ],
+      "next": "notte-codici"
+    },
+    "notte-codici": {
+      "speaker": "Sam",
+      "text": "E al pronto soccorso non si entra in ordine d'arrivo: c'è il triage. Ti danno un codice da 1, rosso, emergenza, a 5, bianco, non urgente. Col bianco aspetti ore, e di solito paghi pure il ticket.",
+      "effects": [{ "type": "unlockCard", "id": "pronto-soccorso" }],
+      "next": null
+    },
+    "consiglio": {
+      "speaker": "Sam",
+      "text": "Mmm, sinceramente non saprei. Guarda le missioni sul telefono, o chiedi a Gino, l'usciere del Comune: sa tutto di tutti.",
+      "branches": [
+        {
+          "if": [{ "type": "missionStatus", "id": "lavoro", "status": "completed" }],
+          "next": "c-finito"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "fototessera" }
+          ],
+          "next": "c-foto"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" },
+            { "type": "flag", "id": "cie-prenotata", "value": false }
+          ],
+          "next": "c-prenota"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" },
+            { "type": "flag", "id": "cie-appuntamento-oggi", "value": false }
+          ],
+          "next": "c-aspetta-appuntamento"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" }
+          ],
+          "next": "c-anagrafe"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "ritira-cie" }
+          ],
+          "next": "c-posta"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "attiva-spid" }
+          ],
+          "next": "c-spid"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "identita-digitale", "status": "active" },
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "accedi-io" }
+          ],
+          "next": "c-io"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "scegli-medico" }
+          ],
+          "next": "c-medico"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "sanita", "status": "active" },
+            { "type": "stepNotDone", "missionId": "sanita", "stepId": "accedi-fse" }
+          ],
+          "next": "c-fse"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "apri-conto" }
+          ],
+          "next": "c-conto"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "consegna-documenti" }
+          ],
+          "next": "c-hr"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "firma-contratto" }
+          ],
+          "next": "c-firma"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "busta-paga" },
+            { "type": "flag", "id": "busta-paga-arrivata", "value": false }
+          ],
+          "next": "c-dormi-stipendio"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "busta-paga" }
+          ],
+          "next": "c-busta"
+        },
+        {
+          "if": [
+            { "type": "missionStatus", "id": "lavoro", "status": "active" },
+            { "type": "stepNotDone", "missionId": "lavoro", "stepId": "isee" }
+          ],
+          "next": "c-caf"
+        }
+      ],
+      "next": null
+    },
+    "c-finito": {
+      "speaker": "Sam",
+      "text": "Consigli? Nessuno: CIE, SPID, medico, contratto. Hai fatto tutto tu. Io intanto ho ancora la bolletta della luce da capire. Mi aiuti?",
+      "next": null
+    },
+    "c-foto": {
+      "speaker": "Sam",
+      "text": "Prima cosa: una fototessera seria. La cabina è in Tabaccheria. Niente cappellino, niente boccacce. E per la CIE in Comune serve l'appuntamento: chiedi all'usciere.",
+      "next": null
+    },
+    "c-prenota": {
+      "speaker": "Sam",
+      "text": "Hai la foto, bene! Ora vai in Comune e parla con Gino, l'usciere: la CIE si fa su appuntamento e lui ti segna in agenda. Il Comune apre alle 9.",
+      "next": null
+    },
+    "c-aspetta-appuntamento": {
+      "speaker": "Sam",
+      "text": "Hai l'appuntamento, ma non è oggi. Dormici su e vai domattina: l'Anagrafe chiude alle 13. Porta foto, vecchia carta, tessera sanitaria e circa 22 €.",
+      "next": null
+    },
+    "c-anagrafe": {
+      "speaker": "Sam",
+      "text": "Oggi è il giorno! Vai all'Anagrafe con foto, vecchia carta d'identità, tessera sanitaria e circa 22 €. E niente marca da bollo: per la CIE non serve.",
+      "next": null
+    },
+    "c-posta": {
+      "speaker": "Sam",
+      "text": "Ora si aspetta: la CIE arriva per raccomandata entro pochi giorni lavorativi. Vai a dormire, che il postino passa di mattina.",
+      "next": null
+    },
+    "c-spid": {
+      "speaker": "Sam",
+      "text": "Con la CIE in mano, apri l'app SPID sul telefono. Scegli un gestore che ti riconosce gratis con la CIE: due minuti e via.",
+      "next": null
+    },
+    "c-io": {
+      "speaker": "Sam",
+      "text": "Ultimo pezzo: apri l'app IO ed entra con lo SPID. Da lì ti arrivano i messaggi del Comune, e paghi pure le multe. Spero mai.",
+      "next": null
+    },
+    "c-medico": {
+      "speaker": "Sam",
+      "text": "Con la residenza nuova ti serve un medico di base qui. All'ASL, sportello Scelta e revoca, ma solo di mattina. Oppure dall'app Fascicolo Sanitario, con lo SPID, senza coda.",
+      "next": null
+    },
+    "c-fse": {
+      "speaker": "Sam",
+      "text": "Hai il medico? Allora apri l'app Fascicolo Sanitario ed entra con SPID o CIE. Ci trovi ricette, referti e vaccini. Il mio dice che sono allergico alle code.",
+      "next": null
+    },
+    "c-conto": {
+      "speaker": "Sam",
+      "text": "Per l'assunzione ti serve un IBAN. Vuoi il mio? Te lo scrivo su un post-it, poi ti giro i soldi. Che sarà mai.",
+      "choices": [
+        {
+          "text": "Grazie, dammi il tuo IBAN",
+          "showIf": [{ "type": "lacksDocument", "id": "iban-sam" }],
+          "effects": [{ "type": "giveDocument", "id": "iban-sam" }],
+          "next": "c-conto-sam"
+        },
+        { "text": "No, apro un conto a mio nome dall'app Banca", "next": "c-conto-mio" }
+      ]
+    },
+    "c-conto-sam": {
+      "speaker": "Sam",
+      "text": "Eccolo! IT, un sacco di numeri e un cuoricino. Che bello fidarsi delle persone. (Sam sembra molto sicuro. Forse troppo.)",
+      "next": null
+    },
+    "c-conto-mio": {
+      "speaker": "Sam",
+      "text": "Saggezza. Con SPID e CIE un conto online si apre dal telefono in dieci minuti. Cerca l'app Banca del Borgo.",
+      "next": null
+    },
+    "c-hr": {
+      "speaker": "Sam",
+      "text": "Hai l'IBAN? Allora corri da Logistica Brambilla, Risorse Umane: aprono dalle 9 alle 18, dal lunedì al venerdì. Porta CIE e tessera sanitaria.",
+      "next": null
+    },
+    "c-firma": {
+      "speaker": "Sam",
+      "text": "Il contratto leggilo, ti prego. Io una volta ho firmato per una palestra senza leggere: la sto ancora pagando. Fai domande, è normale.",
+      "next": null
+    },
+    "c-dormi-stipendio": {
+      "speaker": "Sam",
+      "text": "Contratto firmato! Ora si lavora: lo stipendio arriva a fine mese. Vai a dormire e fai passare un po' di tempo.",
+      "next": null
+    },
+    "c-busta": {
+      "speaker": "Sam",
+      "text": "È arrivato il cedolino? Aprilo nell'app Portale Brambilla e leggilo tutto: lordo, trattenute, netto. Poi offri la pizza.",
+      "next": null
+    },
+    "c-caf": {
+      "speaker": "Sam",
+      "text": "Manca il CAF: fatti spiegare l'ISEE da Giada. Serve per borse di studio e agevolazioni. È aperto mattina e pomeriggio, nei giorni feriali.",
+      "next": null
+    },
+    "prestito": {
+      "speaker": "Sam",
+      "text": "Sei a secco, eh? Tieni 30 €. Me li ridai col primo stipendio, senza interessi e senza modulo da compilare.",
+      "branches": [{ "if": [{ "type": "moneyAtLeast", "amount": 30 }], "next": "prestito-no" }],
+      "effects": [{ "type": "money", "amount": 30 }],
+      "next": null
+    },
+    "prestito-no": {
+      "speaker": "Sam",
+      "text": "Hai più di 30 € nel portafoglio e io mezzo pacco di pasta. Chi deve prestare a chi?",
+      "next": null
+    },
+    "fuorisede-1": {
+      "speaker": "Sam",
+      "text": "Io la residenza ce l'ho ancora a casa dei miei, a Lecce. Qui ho solo il domicilio, per studio.",
+      "next": "fuorisede-2"
+    },
+    "fuorisede-2": {
+      "speaker": "Sam",
+      "text": "Ho revocato il medico di Lecce e qui ho chiesto l'iscrizione temporanea: da 3 mesi a un anno, poi si rinnova. Tu invece la residenza l'hai spostata qui, quindi scegli e basta.",
+      "effects": [{ "type": "unlockCard", "id": "medico-domicilio" }],
+      "next": null
+    }
+  }
+}

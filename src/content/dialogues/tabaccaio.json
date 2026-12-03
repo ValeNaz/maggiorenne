@@ -1,0 +1,74 @@
+{
+  "id": "tabaccaio",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Tonino",
+      "text": "Bar Tabacchi Tonino! Caffè, marche da bollo, ricariche, bollettini. E la cabina per le foto, lì in fondo. Dimmi tutto!",
+      "choices": [
+        {
+          "text": "Mi serve una marca da bollo per la carta d'identità",
+          "showIf": [
+            { "type": "stepNotDone", "missionId": "identita-digitale", "stepId": "richiedi-cie" },
+            { "type": "lacksDocument", "id": "marca-da-bollo" }
+          ],
+          "next": "bollo"
+        },
+        {
+          "text": "Un caffè, grazie (1,20 €)",
+          "showIf": [{ "type": "moneyAtLeast", "amount": 1.2 }],
+          "effects": [
+            { "type": "money", "amount": -1.2 },
+            { "type": "time", "minutes": 10 },
+            { "type": "patience", "amount": 10 }
+          ],
+          "next": "caffe"
+        },
+        { "text": "Si può pagare un avviso pagoPA qui?", "next": "pagopa" },
+        { "text": "Dove faccio le fototessere?", "next": "foto" },
+        { "text": "Arrivederci", "next": null }
+      ]
+    },
+    "bollo": {
+      "speaker": "Tonino",
+      "text": "Una marca da 16 € per la carta d'identità? Mah, io la vendo, mica controllo a cosa serve. Davvero ti serve?",
+      "choices": [
+        {
+          "text": "Sì, meglio abbondare",
+          "showIf": [{ "type": "moneyAtLeast", "amount": 16 }],
+          "effects": [
+            { "type": "money", "amount": -16 },
+            { "type": "giveDocument", "id": "marca-da-bollo" }
+          ],
+          "next": "bollo-preso"
+        },
+        { "text": "Mmm, prima chiedo in Comune", "next": "bollo-no" }
+      ]
+    },
+    "bollo-preso": {
+      "speaker": "Tonino",
+      "text": "Ecco a te, con lo scontrino. Se poi non ti serve, non dire che te l'ho consigliata io.",
+      "next": null
+    },
+    "bollo-no": {
+      "speaker": "Tonino",
+      "text": "Saggia scelta. Chiedere prima costa zero euro.",
+      "next": null
+    },
+    "caffe": {
+      "speaker": "Tonino",
+      "text": "Ecco il caffè. Pazienza ricaricata: è il carburante ufficiale della burocrazia.",
+      "next": null
+    },
+    "pagopa": {
+      "speaker": "Tonino",
+      "text": "Certo, molte tabaccherie sono abilitate a pagoPA: basta il codice dell'avviso. Lo paghi anche online, in banca, alle Poste o direttamente dall'app IO.",
+      "next": null
+    },
+    "foto": {
+      "speaker": "Tonino",
+      "text": "In fondo a destra, accanto al flipper. 6 € e tre minuti. Un consiglio: faccia seria, è per lo Stato.",
+      "next": null
+    }
+  }
+}

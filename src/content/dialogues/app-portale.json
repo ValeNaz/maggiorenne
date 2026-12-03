@@ -1,0 +1,117 @@
+{
+  "id": "app-portale",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Portale Brambilla",
+      "text": "Nuovo cedolino disponibile: il tuo primo stipendio! Lo apriamo insieme?",
+      "branches": [
+        {
+          "if": [{ "type": "flag", "id": "busta-paga-arrivata", "value": false }],
+          "next": "attesa"
+        },
+        { "if": [{ "type": "flag", "id": "stipendio-accreditato" }], "next": "archivio" }
+      ],
+      "choices": [
+        { "text": "Apri il cedolino", "next": "lordo" },
+        { "text": "Più tardi", "next": null }
+      ]
+    },
+    "attesa": {
+      "speaker": "Portale Brambilla",
+      "text": "Nessun cedolino per ora. Il primo arriva a fine mese, dopo le prime settimane di lavoro.",
+      "next": null
+    },
+    "lordo": {
+      "speaker": "Portale Brambilla",
+      "text": "Cifre di esempio, arrotondate. Hai iniziato a metà mese, quindi il primo cedolino è leggero: lordo 800,00 €. È lo stipendio prima di contributi e tasse.",
+      "next": "contributi"
+    },
+    "contributi": {
+      "speaker": "Portale Brambilla",
+      "text": "Contributi INPS a tuo carico: il 9,19% del lordo, cioè 73,52 €. Servono per la tua pensione e altre tutele. Anche l'azienda ne versa una parte, più grande.",
+      "branches": [
+        { "if": [{ "type": "flag", "id": "contratto-apprendistato" }], "next": "contributi-app" }
+      ],
+      "next": "irpef"
+    },
+    "contributi-app": {
+      "speaker": "Portale Brambilla",
+      "text": "Contributi INPS a tuo carico: da apprendista paghi una quota ridotta, il 5,84% del lordo, cioè 46,72 €. Servono per la tua pensione e altre tutele.",
+      "next": "irpef-app"
+    },
+    "irpef": {
+      "speaker": "Portale Brambilla",
+      "text": "IRPEF, l'imposta sul reddito, già ridotta dalle detrazioni per lavoro dipendente: 66,00 €. Più avanti potresti vedere anche le addizionali regionale e comunale.",
+      "next": "netto"
+    },
+    "irpef-app": {
+      "speaker": "Portale Brambilla",
+      "text": "IRPEF, l'imposta sul reddito, già ridotta dalle detrazioni per lavoro dipendente: 72,00 €. Più avanti potresti vedere anche le addizionali regionale e comunale.",
+      "next": "netto-app"
+    },
+    "netto": {
+      "speaker": "Portale Brambilla",
+      "text": "Netto in busta: 800,00 − 73,52 − 66,00 = 660,48 €.",
+      "next": "tfr"
+    },
+    "netto-app": {
+      "speaker": "Portale Brambilla",
+      "text": "Netto in busta: 800,00 − 46,72 − 72,00 = 681,28 €.",
+      "next": "tfr"
+    },
+    "tfr": {
+      "speaker": "Portale Brambilla",
+      "text": "In fondo c'è il TFR maturato: non lo ricevi adesso. Si accantona ogni anno, circa la retribuzione annua divisa per 13,5. Al primo impiego va al fondo pensione del contratto, salvo rinuncia entro 60 giorni.",
+      "effects": [{ "type": "unlockCard", "id": "busta-paga" }],
+      "next": "quiz"
+    },
+    "quiz": {
+      "speaker": "Portale Brambilla",
+      "text": "Domanda lampo prima dell'accredito: quale cifra arriva davvero sul tuo conto?",
+      "choices": [
+        { "text": "Il lordo", "next": "quiz-no" },
+        { "text": "Il netto", "next": "accredito" },
+        { "text": "La RAL divisa per 12", "next": "quiz-no" }
+      ]
+    },
+    "quiz-no": {
+      "speaker": "Portale Brambilla",
+      "text": "Eh no: quella è una cifra prima di contributi e tasse. Riprova!",
+      "next": "quiz"
+    },
+    "accredito": {
+      "speaker": "Portale Brambilla",
+      "text": "Esatto! Accredito ricevuto: +660,48 € sul tuo Conto Zero. Il tuo primo stipendio.",
+      "branches": [
+        { "if": [{ "type": "flag", "id": "contratto-apprendistato" }], "next": "accredito-app" }
+      ],
+      "effects": [
+        { "type": "money", "amount": 660.48 },
+        { "type": "setFlag", "id": "stipendio-accreditato" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "busta-paga" }
+      ],
+      "next": "fine"
+    },
+    "accredito-app": {
+      "speaker": "Portale Brambilla",
+      "text": "Esatto! Accredito ricevuto: +681,28 € sul tuo Conto Zero. Il tuo primo stipendio.",
+      "effects": [
+        { "type": "money", "amount": 681.28 },
+        { "type": "setFlag", "id": "stipendio-accreditato" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "busta-paga" }
+      ],
+      "next": "fine"
+    },
+    "fine": {
+      "speaker": "Portale Brambilla",
+      "text": "Consiglio del Portale: conserva sempre i cedolini. Servono per controllare contributi e ferie e, un giorno, per un affitto o un mutuo.",
+      "next": null
+    },
+    "archivio": {
+      "speaker": "Portale Brambilla",
+      "text": "Archivio cedolini: 1 documento. Netto accreditato. Il prossimo arriva a fine mese.",
+      "next": null
+    }
+  }
+}

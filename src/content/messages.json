@@ -1,0 +1,37 @@
+[
+  {
+    "id": "msg-benvenuto",
+    "from": "Mamma",
+    "text": "Ciao amore! Com'è la casa nuova? Ricordati la lista: la tua carta d'identità di carta è scaduta, fatti fare quella elettronica in Comune. Poi SPID e app IO, che ormai senza non si fa niente. Se ti perdi, chiedi a Sam. Un bacio, mamma"
+  },
+  {
+    "id": "msg-cie-arrivata",
+    "from": "Sam",
+    "text": "Sveglia! Alla porta c'è il postino con una raccomandata per te: è la CIE! Dice che deve consegnarla a te, di persona. Vieni in cucina!"
+  },
+  {
+    "id": "msg-sanita",
+    "from": "Mamma",
+    "text": "CIE, SPID e IO: che orgoglio! Adesso però il medico: con la residenza nuova ti serve un medico di base lì, nella tua nuova ASL. Lo scegli allo sportello o online. E salva il numero della guardia medica, non si sa mai."
+  },
+  {
+    "id": "msg-offerta-lavoro",
+    "from": "Federica Brambilla — Logistica Brambilla S.r.l.",
+    "text": "Ciao! Dopo il colloquio abbiamo deciso: il posto in magazzino è tuo. Passa dall'ufficio Risorse Umane entro 5 giorni con documento valido, codice fiscale e IBAN di un conto a te intestato. A presto!"
+  },
+  {
+    "id": "msg-scadenza-lavoro",
+    "from": "Federica Brambilla — Logistica Brambilla S.r.l.",
+    "text": "Ciao, sono Federica. I 5 giorni sono passati e la tua pratica di assunzione non risulta ancora chiusa. Il posto resta tuo, ma in azienda le scadenze contano: se hai un problema, avvisa sempre prima."
+  },
+  {
+    "id": "msg-busta-paga",
+    "from": "Portale Brambilla",
+    "text": "È disponibile il tuo primo cedolino. Aprilo nell'app Portale Brambilla per vedere lordo, trattenute e netto."
+  },
+  {
+    "id": "msg-finale",
+    "from": "Sam",
+    "text": "CIE, SPID, medico, contratto e pure il primo stipendio: hai completato tutte le missioni! 🎉 Quando vuoi, chiudi la partita, fai il quiz finale e guarda il riepilogo. Stasera pizza: offri tu."
+  }
+]

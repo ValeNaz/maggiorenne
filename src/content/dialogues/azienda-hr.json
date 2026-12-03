@@ -1,0 +1,256 @@
+{
+  "id": "azienda-hr",
+  "start": "inizio",
+  "nodes": {
+    "inizio": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Logistica Brambilla, Risorse Umane, buongiorno! Al momento non abbiamo posizioni aperte, ma lascia pure il curriculum: se serve, ti scriviamo noi.",
+      "branches": [
+        {
+          "if": [{ "type": "missionStatus", "id": "lavoro", "status": "completed" }],
+          "next": "finito"
+        },
+        { "if": [{ "type": "flag", "id": "contratto-firmato" }], "next": "dopo-firma" },
+        {
+          "if": [{ "type": "stepDone", "missionId": "lavoro", "stepId": "consegna-documenti" }],
+          "next": "contratto-intro"
+        },
+        {
+          "if": [{ "type": "missionStatus", "id": "lavoro", "status": "active" }],
+          "next": "documenti"
+        }
+      ],
+      "next": null
+    },
+    "documenti": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Eccoti! Sono Federica Brambilla. Sì, come l'azienda: è di mio nonno. Per assumerti mi servono un documento valido, il codice fiscale e l'IBAN per lo stipendio.",
+      "choices": [
+        { "text": "Ecco i miei documenti", "next": "doc-check" },
+        { "text": "Perché vi serve tutto subito?", "next": "perche" },
+        { "text": "Torno quando ho tutto", "next": null }
+      ]
+    },
+    "perche": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Perché prima che inizi dobbiamo comunicare l'assunzione, al più tardi il giorno prima. E lo stipendio si paga solo in modo tracciabile, con un bonifico: niente contanti.",
+      "effects": [{ "type": "unlockCard", "id": "assunzione-documenti" }],
+      "next": "documenti-2"
+    },
+    "documenti-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Allora, ce li hai?",
+      "choices": [
+        { "text": "Ecco i miei documenti", "next": "doc-check" },
+        { "text": "Torno quando ho tutto", "next": null }
+      ]
+    },
+    "doc-check": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Documento e codice fiscale ci sono, ma manca l'IBAN. Senza, lo stipendio dove lo mandiamo? Apri un conto a tuo nome, anche online, e torna.",
+      "branches": [
+        {
+          "if": [
+            { "type": "hasDocument", "id": "cie" },
+            { "type": "hasDocument", "id": "tessera-sanitaria" },
+            { "type": "hasDocument", "id": "iban-personale" }
+          ],
+          "next": "doc-ok"
+        },
+        { "if": [{ "type": "hasDocument", "id": "iban-sam" }], "next": "iban-altrui" }
+      ],
+      "effects": [
+        { "type": "time", "minutes": 20 },
+        { "type": "patience", "amount": -10 },
+        {
+          "type": "recordError",
+          "id": "hr-senza-iban",
+          "label": "Documenti per l'assunzione incompleti (niente IBAN)",
+          "cardId": "assunzione-documenti"
+        }
+      ],
+      "next": null
+    },
+    "iban-altrui": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Questo IBAN è intestato a... Samuele Rossi? Lo stipendio è tuo: se va sul conto di un altro, quei soldi sono suoi. Noi paghiamo solo su conti intestati o cointestati a te.",
+      "effects": [
+        { "type": "time", "minutes": 20 },
+        { "type": "patience", "amount": -10 },
+        { "type": "removeDocument", "id": "iban-sam" },
+        {
+          "type": "recordError",
+          "id": "iban-altrui",
+          "label": "IBAN di un'altra persona per lo stipendio",
+          "cardId": "assunzione-documenti"
+        }
+      ],
+      "next": "iban-altrui-2"
+    },
+    "iban-altrui-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ti restituisco il post-it di Sam, cuoricino compreso. Apri un conto a tuo nome: con SPID e CIE si fa anche dal telefono. E occhio alla scadenza!",
+      "next": null
+    },
+    "doc-ok": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Documento, codice fiscale, IBAN di un conto a tuo nome. Perfetto! Comunico subito l'assunzione.",
+      "effects": [
+        { "type": "time", "minutes": 30 },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "apri-conto" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "consegna-documenti" },
+        { "type": "unlockCard", "id": "assunzione-documenti" }
+      ],
+      "next": "contratto-intro"
+    },
+    "contratto-intro": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ecco il contratto: quattro pagine, più gli allegati. Firmi qui, qui e qui?",
+      "choices": [
+        { "text": "Firmo subito, mi fido", "next": "firma-cieca" },
+        { "text": "Prima lo leggo e faccio qualche domanda", "next": "domande" },
+        { "text": "Lo porto a casa e ci penso", "next": "a-casa" }
+      ]
+    },
+    "a-casa": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Giusto, prenditi il tempo che serve. Ma non troppo: la scadenza è quella. Quando torni, rispondo a tutte le domande.",
+      "next": null
+    },
+    "firma-cieca": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ehm... va bene. Però firmare senza leggere non è mai una buona idea: hai appena accettato tipo di contratto, orario e periodo di prova senza sapere quali sono.",
+      "effects": [
+        { "type": "time", "minutes": 15 },
+        { "type": "setFlag", "id": "contratto-firmato" },
+        { "type": "giveDocument", "id": "contratto-lavoro" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "firma-contratto" },
+        {
+          "type": "recordError",
+          "id": "firma-senza-leggere",
+          "label": "Contratto firmato senza leggerlo",
+          "cardId": "contratto-trasparenza"
+        }
+      ],
+      "next": "firma-cieca-2"
+    },
+    "firma-cieca-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Te lo riassumo io: tempo determinato di 12 mesi, periodo di prova come da contratto, 14 mensilità. Rileggi la copia a casa e la prossima volta fai domande prima. Il primo cedolino arriva a fine mese.",
+      "next": null
+    },
+    "domande": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ottima idea. Chiedi pure: sono qui per questo.",
+      "choices": [
+        { "text": "Che tipo di contratto è?", "next": "tipo-1" },
+        { "text": "Cosa sono CCNL e livello?", "next": "ccnl" },
+        { "text": "Quanto guadagno? Cos'è la RAL?", "next": "ral-1" },
+        { "text": "C'è un periodo di prova?", "next": "prova" },
+        { "text": "Quante mensilità?", "next": "mensilita" },
+        { "text": "Ho capito tutto: scelgo e firmo", "next": "scelta" },
+        { "text": "Lo porto a casa e ci penso", "next": "a-casa" }
+      ]
+    },
+    "tipo-1": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ti proponiamo due strade. Apprendistato professionalizzante: è a tempo indeterminato, con formazione, per chi ha tra 18 e 29 anni. Oppure un tempo determinato di 12 mesi.",
+      "effects": [{ "type": "unlockCard", "id": "contratto-tipi" }],
+      "next": "tipo-2"
+    },
+    "tipo-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Con l'apprendistato fai formazione per tre anni e, se nessuno recede, poi resti con noi. Col determinato, dopo 12 mesi il contratto scade, salvo proroghe o rinnovi.",
+      "next": "tipo-3"
+    },
+    "tipo-3": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Lo stipendio iniziale lo teniamo uguale. Cambiano durata, formazione e contributi: da apprendista ne paghi meno.",
+      "next": "domande"
+    },
+    "ccnl": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Il CCNL è il Contratto Collettivo Nazionale di Lavoro del settore: per noi quello della logistica. Fissa minimi di stipendio, ferie, orari. Il livello dice che mansione fai e quanto ti spetta, come minimo.",
+      "next": "domande"
+    },
+    "ral-1": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "RAL vuol dire Retribuzione Annua Lorda: per te 22.400 €. È il totale dell'anno PRIMA di contributi e tasse. Non è quello che ti arriva sul conto.",
+      "next": "ral-2"
+    },
+    "ral-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Divisa per 14 mensilità fa 1.600 € lordi al mese. Tolti contributi e IRPEF, il netto sarà intorno ai 1.300 €: il conto preciso lo vedi in busta paga.",
+      "effects": [{ "type": "unlockCard", "id": "ral-mensilita" }],
+      "next": "domande"
+    },
+    "prova": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Sì, è scritto qui. Durante la prova sia tu sia noi possiamo chiudere il rapporto senza preavviso. Non può superare 6 mesi; nel tempo determinato è più breve, in proporzione alla durata.",
+      "effects": [{ "type": "unlockCard", "id": "periodo-prova" }],
+      "next": "domande"
+    },
+    "mensilita": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Quattordici: dodici mesi, più la tredicesima a dicembre e la quattordicesima a luglio. Non tutti i contratti collettivi hanno la quattordicesima: controlla sempre.",
+      "effects": [{ "type": "unlockCard", "id": "ral-mensilita" }],
+      "next": "domande"
+    },
+    "scelta": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Allora: apprendistato o tempo determinato?",
+      "choices": [
+        {
+          "text": "Apprendistato: voglio crescere qui",
+          "effects": [{ "type": "setFlag", "id": "contratto-apprendistato" }],
+          "next": "firma"
+        },
+        { "text": "Tempo determinato di 12 mesi", "next": "firma" },
+        { "text": "Aspetta, ho ancora una domanda", "next": "domande" }
+      ]
+    },
+    "firma": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ottimo. Firma qui... e qui. Ecco la tua copia: conservala, è un documento importante.",
+      "effects": [
+        { "type": "time", "minutes": 20 },
+        { "type": "setFlag", "id": "contratto-firmato" },
+        { "type": "giveDocument", "id": "contratto-lavoro" },
+        { "type": "completeStep", "missionId": "lavoro", "stepId": "firma-contratto" },
+        { "type": "unlockCard", "id": "contratto-trasparenza" }
+      ],
+      "next": "firma-2"
+    },
+    "firma-2": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ti diamo il benvenuto in squadra! Il primo cedolino arriva a fine mese nell'app Portale Brambilla. Se hai dubbi, la mia porta è aperta. Di solito.",
+      "next": null
+    },
+    "dopo-firma": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ciao! Come va in magazzino? Se hai dubbi su busta paga o TFR, chiedi pure.",
+      "choices": [
+        { "text": "Come si legge la busta paga?", "next": "dopo-busta" },
+        { "text": "Cos'è il TFR?", "next": "dopo-tfr" },
+        { "text": "Tutto bene, grazie", "next": null }
+      ]
+    },
+    "dopo-busta": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "In alto il lordo, poi le trattenute: contributi INPS e IRPEF. In fondo il netto, cioè quello che ti arriva sul conto. Se qualcosa non torna, vieni da me.",
+      "effects": [{ "type": "unlockCard", "id": "busta-paga" }],
+      "next": "dopo-firma"
+    },
+    "dopo-tfr": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "È il Trattamento di Fine Rapporto: ogni anno si accantona circa la retribuzione annua divisa per 13,5. Al primo impiego va in automatico al fondo pensione del contratto, ma hai 60 giorni per rinunciare.",
+      "effects": [{ "type": "unlockCard", "id": "busta-paga" }],
+      "next": "dopo-firma"
+    },
+    "finito": {
+      "speaker": "Federica Brambilla (HR)",
+      "text": "Ehi, collega! Tutto in regola: contratto firmato e busta paga capita. Ci vediamo in magazzino.",
+      "next": null
+    }
+  }
+}

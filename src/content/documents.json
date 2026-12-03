@@ -1,0 +1,93 @@
+[
+  {
+    "id": "tessera-sanitaria",
+    "name": "Tessera sanitaria (TS-CNS)",
+    "description": "La tessera di plastica con il tuo codice fiscale. Serve dal medico, in farmacia e in quasi ogni ufficio.",
+    "icon": "💳",
+    "kind": "physical"
+  },
+  {
+    "id": "carta-identita-scaduta",
+    "name": "Carta d'identità cartacea (scaduta)",
+    "description": "Quella di carta, con la foto di quando avevi 13 anni. Non vale più come documento, ma va consegnata quando chiedi la CIE.",
+    "icon": "📇",
+    "kind": "physical"
+  },
+  {
+    "id": "fototessera",
+    "name": "Fototessere regolamentari",
+    "description": "Quattro foto identiche: viso scoperto, sguardo dritto, espressione neutra. Pronte per un documento.",
+    "icon": "🖼️",
+    "kind": "physical"
+  },
+  {
+    "id": "fototessera-non-conforme",
+    "name": "Fototessere \"artistiche\"",
+    "description": "Cappellino, occhiali da sole e linguaccia. Perfette per i social, un po' meno per lo Stato.",
+    "icon": "🤪",
+    "kind": "physical"
+  },
+  {
+    "id": "marca-da-bollo",
+    "name": "Marca da bollo da 16 €",
+    "description": "Comprata in tabaccheria. Serve per molte istanze e certificati... ma non per tutto.",
+    "icon": "🏷️",
+    "kind": "physical"
+  },
+  {
+    "id": "ricevuta-cie",
+    "name": "Ricevuta della richiesta CIE",
+    "description": "Rilasciata dall'Anagrafe, con la prima metà di PIN e PUK. Finché la CIE non ti viene consegnata, vale come documento di riconoscimento.",
+    "icon": "🧾",
+    "kind": "physical"
+  },
+  {
+    "id": "cie",
+    "name": "Carta d'identità elettronica (CIE)",
+    "description": "Il tuo documento d'identità, valido 10 anni. Con il PIN ti fa entrare anche nei servizi online.",
+    "icon": "🪪",
+    "kind": "physical"
+  },
+  {
+    "id": "spid",
+    "name": "Credenziali SPID",
+    "description": "La tua identità digitale: nome utente, password e app per i codici. Non prestarla a nessuno.",
+    "icon": "🔐",
+    "kind": "digital"
+  },
+  {
+    "id": "iban-personale",
+    "name": "IBAN del tuo conto",
+    "description": "Le coordinate del conto intestato a te: 27 caratteri che iniziano con IT. Servono per ricevere lo stipendio.",
+    "icon": "🏦",
+    "kind": "digital"
+  },
+  {
+    "id": "iban-sam",
+    "name": "IBAN di Sam (su un post-it)",
+    "description": "Le coordinate del conto di Sam, con un cuoricino disegnato accanto. Il conto però è suo, non tuo.",
+    "icon": "📝",
+    "kind": "physical"
+  },
+  {
+    "id": "contratto-lavoro",
+    "name": "Contratto di lavoro (copia)",
+    "description": "La tua copia del contratto con Logistica Brambilla S.r.l. Conservala insieme alle buste paga.",
+    "icon": "📃",
+    "kind": "physical"
+  },
+  {
+    "id": "busta-paga",
+    "name": "Prima busta paga",
+    "description": "Il tuo primo cedolino: lordo, contributi, tasse, netto e TFR. Lo leggi nel Portale Brambilla.",
+    "icon": "💶",
+    "kind": "digital"
+  },
+  {
+    "id": "checklist-dsu",
+    "name": "Promemoria DSU",
+    "description": "La lista del CAF: cosa serve per la DSU, e quindi per avere l'ISEE.",
+    "icon": "✅",
+    "kind": "physical"
+  }
+]
