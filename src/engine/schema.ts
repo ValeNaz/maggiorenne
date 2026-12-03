@@ -85,9 +85,7 @@ export const missionSchema = z.strictObject({
   /** Missioni che devono essere completate prima che questa diventi disponibile. */
   requires: z.array(id).default([]),
   /** Passi in ordine consigliato; la missione è completata quando tutti sono fatti. */
-  steps: z
-    .array(z.strictObject({ id, title: z.string(), hint: z.string().optional() }))
-    .min(1),
+  steps: z.array(z.strictObject({ id, title: z.string(), hint: z.string().optional() })).min(1),
   /** Giorni dall'avvio entro cui completarla; allo scadere si applica `penalty` una volta. */
   deadline: z
     .strictObject({ days: z.number().int().positive(), penalty: z.array(effectSchema) })

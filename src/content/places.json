@@ -5,7 +5,12 @@
     "description": "Il tuo nuovo appartamento in condivisione.",
     "hours": null,
     "interactables": [
-      { "id": "coinquilino", "name": "Sam, coinquilino", "kind": "npc", "dialogueId": "coinquilino" },
+      {
+        "id": "coinquilino",
+        "name": "Sam, coinquilino",
+        "kind": "npc",
+        "dialogueId": "coinquilino"
+      },
       { "id": "letto", "name": "Letto", "kind": "object", "dialogueId": "letto" }
     ]
   },
@@ -19,7 +24,12 @@
     ],
     "interactables": [
       { "id": "comune-usciere", "name": "Usciere", "kind": "npc", "dialogueId": "comune-usciere" },
-      { "id": "comune-anagrafe", "name": "Sportello Anagrafe", "kind": "npc", "dialogueId": "comune-anagrafe" }
+      {
+        "id": "comune-anagrafe",
+        "name": "Sportello Anagrafe",
+        "kind": "npc",
+        "dialogueId": "comune-anagrafe"
+      }
     ]
   },
   {
@@ -28,8 +38,18 @@
     "description": "Medico di base, tessera sanitaria, esenzioni.",
     "hours": [{ "days": [0, 1, 2, 3, 4], "open": 510, "close": 750 }],
     "interactables": [
-      { "id": "asl-paziente", "name": "Signora in coda", "kind": "npc", "dialogueId": "asl-paziente" },
-      { "id": "asl-sportello", "name": "Sportello ASL", "kind": "npc", "dialogueId": "asl-sportello" }
+      {
+        "id": "asl-paziente",
+        "name": "Signora in coda",
+        "kind": "npc",
+        "dialogueId": "asl-paziente"
+      },
+      {
+        "id": "asl-sportello",
+        "name": "Sportello ASL",
+        "kind": "npc",
+        "dialogueId": "asl-sportello"
+      }
     ]
   },
   {
@@ -41,7 +61,12 @@
       { "days": [0, 1, 2, 3, 4], "open": 870, "close": 1080 }
     ],
     "interactables": [
-      { "id": "caf-operatore", "name": "Operatrice CAF", "kind": "npc", "dialogueId": "caf-operatore" }
+      {
+        "id": "caf-operatore",
+        "name": "Operatrice CAF",
+        "kind": "npc",
+        "dialogueId": "caf-operatore"
+      }
     ]
   },
   {
@@ -51,7 +76,12 @@
     "hours": [{ "days": [0, 1, 2, 3, 4, 5], "open": 450, "close": 1170 }],
     "interactables": [
       { "id": "tabaccaio", "name": "Tabaccaio", "kind": "npc", "dialogueId": "tabaccaio" },
-      { "id": "cabina-foto", "name": "Cabina fototessere", "kind": "object", "dialogueId": "cabina-foto" }
+      {
+        "id": "cabina-foto",
+        "name": "Cabina fototessere",
+        "kind": "object",
+        "dialogueId": "cabina-foto"
+      }
     ]
   },
   {
@@ -60,7 +90,12 @@
     "description": "L'azienda che ti ha offerto il primo lavoro.",
     "hours": [{ "days": [0, 1, 2, 3, 4], "open": 540, "close": 1080 }],
     "interactables": [
-      { "id": "azienda-hr", "name": "Ufficio Risorse Umane", "kind": "npc", "dialogueId": "azienda-hr" }
+      {
+        "id": "azienda-hr",
+        "name": "Ufficio Risorse Umane",
+        "kind": "npc",
+        "dialogueId": "azienda-hr"
+      }
     ]
   }
 ]

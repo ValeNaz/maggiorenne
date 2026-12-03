@@ -1,5 +1,5 @@
 {
-  "name": "gioco_burocrazia",
+  "name": "maggiorenne",
   "version": "1.0.0",
   "description": "",
   "scripts": {
@@ -15,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "phaser": "^4.2.1",
     "react": "^19.3.1",
@@ -35,5 +35,6 @@
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "private": true
 }

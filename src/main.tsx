@@ -7,6 +7,8 @@ if (!root) throw new Error("#root mancante");
 
 createRoot(root).render(
   <StrictMode>
-    <div className="flex h-full items-center justify-center text-2xl">Maggiorenne! — in costruzione</div>
+    <div className="flex h-full items-center justify-center text-2xl">
+      Maggiorenne! — in costruzione
+    </div>
   </StrictMode>,
 );

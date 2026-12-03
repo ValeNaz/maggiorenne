@@ -44,7 +44,14 @@ export interface PlayerError {
   day: number;
 }
 
-export type NotificationKind = "info" | "good" | "bad" | "document" | "card" | "mission" | "message";
+export type NotificationKind =
+  | "info"
+  | "good"
+  | "bad"
+  | "document"
+  | "card"
+  | "mission"
+  | "message";
 
 /** Avviso transitorio per la UI (toast). Generato dal motore, non salvato. */
 export interface GameNotification {
